@@ -2,6 +2,7 @@
 import express from 'express'              //  this will also work just coz we have written type: module in package.json
 import mongoose, { mongo } from 'mongoose'
 import dotenv from 'dotenv'
+import authRoute from './Routes/auth.js'    // authRoute name can be any name coz it's default export and as this is import from file not a librery the .js extention need to be added.
 
 const app = express()
 dotenv.config()
@@ -16,13 +17,23 @@ const ConnectDB = async () => {
     }
 }
 
-//this is for checking the connection with mingodb
-mongoose.connection.on("connected", () => {
-    console.log("MongoDB Connected")
-})
-mongoose.connection.on("disconnected", () => {
-    console.log("MongoDB Disconnected")
-})
+
+
+
+//this is for checking the connection with mingodb,,,, it's optional can be write or can't be
+
+// mongoose.connection.on("connected", () => {
+//     console.log("MongoDB Connected")
+// })
+// mongoose.connection.on("disconnected", () => {
+//     console.log("MongoDB Disconnected")
+// })
+
+
+//middleware
+app.use("/api/auth", authRoute)
+
+
 
 
 app.get("/", (req, resp) => {
@@ -47,8 +58,7 @@ app.get("/user", (req, resp) => {
 //     console.log("Connected to Port 8080")
 // })
 
-//instead of above code we should write like this....
-
+//instead of above code we should write like this....coz promise were kept in above code....
 
 app.listen(8080, () => {
     ConnectDB()
