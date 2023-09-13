@@ -16,6 +16,14 @@ const ConnectDB = async () => {
     }
 }
 
+//this is for checking the connection with mingodb
+mongoose.connection.on("connected", () => {
+    console.log("MongoDB Connected")
+})
+mongoose.connection.on("disconnected", () => {
+    console.log("MongoDB Disconnected")
+})
+
 
 app.get("/", (req, resp) => {
     return resp.send("Hello Home Page")
