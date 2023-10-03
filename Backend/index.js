@@ -1,21 +1,21 @@
-// const express = require('express')
-import express from 'express'              //  this will also work just coz we have written type: module in package.json
-import mongoose, { mongo } from 'mongoose'
-import dotenv from 'dotenv'
-import authRoute from './Routes/auth.js'    // authRoute name can be any name coz it's default export and as this is import from file not a librery the .js extention need to be added.
+// // const express = require('express')
+// import express from 'express'              //  this will also work just coz we have written type: module in package.json
+// import mongoose, { mongo } from 'mongoose'
+// import dotenv from 'dotenv'
+// import authRoute from './Routes/auth.js'    // authRoute name can be any name coz it's default export and as this is import from file not a librery the .js extention need to be added.
 
-const app = express()
-dotenv.config()
+// const app = express()
+// dotenv.config()
 
 
-const ConnectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGOURL)
-    }
-    catch (e) {
-        throw e
-    }
-}
+// const ConnectDB = async () => {
+//     try {
+//         await mongoose.connect(process.env.MONGOURL)
+//     }
+//     catch (e) {
+//         throw e
+//     }
+// }
 
 
 
@@ -31,19 +31,17 @@ const ConnectDB = async () => {
 
 
 //middleware
-app.use("/api/auth", authRoute)
+// app.use("/api/auth", authRoute)
 
 
+// app.get("/", (req, resp) => {
+//     return resp.send("Hello Home Page")
+// })
 
 
-app.get("/", (req, resp) => {
-    return resp.send("Hello Home Page")
-})
-
-
-app.get("/user", (req, resp) => {
-    return resp.send("Hello User Page")
-})
+// app.get("/user", (req, resp) => {
+//     return resp.send("Hello User Page")
+// })
 
 
 
@@ -60,8 +58,60 @@ app.get("/user", (req, resp) => {
 
 //instead of above code we should write like this....coz promise were kept in above code....
 
-app.listen(8080, () => {
-    ConnectDB()
-    console.log("Connected to Port 8080")
+// app.listen(8080, () => {
+//     ConnectDB()
+//     console.log("Connected to Port 8080")
+// })
+
+
+
+
+
+
+
+// -------Fresh Code ------
+
+
+
+// const express = require("express")
+// require("dotenv").config()
+// const ConnectDB = require("./src/Configs/bd")
+// const authRoute = require("./Routes/auth")
+
+import express from 'express'
+import dotenv from 'dotenv'
+dotenv.config()
+
+import ConnectDB from './src/Configs/bd.js'
+import authRoute from './Routes/auth.js'
+import HotelRoute from "./Routes/hotels.js"
+import UserRoute from "./Routes/users.js"
+import RoomRoute from "./Routes/users.js"
+
+const app = express()
+const PORT = process.env.PORT || 4000
+
+
+app.use(express.json())
+
+//middleware
+app.use("/api/auth", authRoute)
+app.use("/api/users", UserRoute)
+app.use("/api/hotels", HotelRoute)
+app.use("/api/rooms", RoomRoute)
+
+
+app.get("/", (req, resp) => {
+    return resp.send("Hello Home Page")
 })
 
+
+app.get("/user", (req, resp) => {
+    return resp.send("Hello User Page")
+})
+
+
+app.listen(PORT, () => {
+    ConnectDB()
+    console.log(`Connected to Port ${PORT}`)
+})
