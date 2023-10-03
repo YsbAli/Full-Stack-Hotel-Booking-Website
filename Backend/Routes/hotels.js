@@ -33,4 +33,43 @@ router.patch("/:id", async (req, resp) => {
 
 
 
+//Delete Hotel
+router.delete("/:id", async (req, resp) => {
+
+    try {
+        const DeleteHotel = await Hotel.findByIdAndDelete(req.params.id)
+        return resp.status(200).send({ Message: "Hotel Has been Deleted" })
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels Delete Routes", { Message: err.Message })
+    }
+})
+
+
+//getOne
+router.get("/:id", async (req, resp) => {
+
+    try {
+        const FindHotel = await Hotel.findById(req.params.id).lean().exec()
+        return resp.status(200).send(FindHotel)
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels GetOne Routes", { Message: err.Message })
+    }
+})
+
+
+//getAll
+router.get("/", async (req, resp) => {
+    try {
+        const AllHotels = await Hotel.find().lean().exec()
+        return resp.status(200).send(AllHotels)
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels GetAll Routes", { Message: err.Message })
+    }
+})
+
+
+
 export default router;
