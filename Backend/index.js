@@ -83,10 +83,12 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 import ConnectDB from './src/Configs/bd.js'
-import authRoute from './Routes/auth.js'
-import HotelRoute from "./Routes/hotels.js"
-import UserRoute from "./Routes/users.js"
-import RoomRoute from "./Routes/users.js"
+
+import AuthRoute from "./src/Controllers//auth.controller.js"
+import HotelRoute from "./src/Controllers/hotels.js"
+import UserRoute from "./src/Controllers/users.controller.js"
+import RoomsRouter from "./src/Controllers/rooms.controller.js"
+
 
 const app = express()
 const PORT = process.env.PORT || 4000
@@ -95,10 +97,10 @@ const PORT = process.env.PORT || 4000
 app.use(express.json())
 
 //middleware
-app.use("/api/auth", authRoute)
+app.use("/api/auth", AuthRoute)
 app.use("/api/users", UserRoute)
 app.use("/api/hotels", HotelRoute)
-app.use("/api/rooms", RoomRoute)
+app.use("/api/rooms", RoomsRouter)
 
 
 app.get("/", (req, resp) => {

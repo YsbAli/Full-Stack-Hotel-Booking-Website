@@ -1,6 +1,7 @@
 
 import express from "express";
-import Hotel from "../src/models/hotel.model.js";
+// import Hotel from "../src/models/hotel.model.js";
+// import { createError } from "../utils/error.js";
 
 const router = express.Router()
 
@@ -59,8 +60,10 @@ router.get("/:id", async (req, resp) => {
 })
 
 
-//getAll
+// getAll
+
 router.get("/", async (req, resp) => {
+
     try {
         const AllHotels = await Hotel.find().lean().exec()
         return resp.status(200).send(AllHotels)
@@ -70,6 +73,32 @@ router.get("/", async (req, resp) => {
     }
 })
 
+
+
+
+
+
+//  This is for error handling
+
+/*
+
+router.get("/", async (req, resp, next) => {
+    // this is for handle error
+    const failed = true
+    if (failed) return next(createError(401, "You are not authenticated !"))
+
+    try {
+        const AllHotels = await Hotel.find().lean().exec()
+        return resp.status(200).send(AllHotels)
+
+    } catch (err) {
+        // return resp.status(500).send("This Error in Hotels GetAll Routes", { Message: err.Message })
+        next(err)
+    }
+})
+
+
+*/
 
 
 export default router;

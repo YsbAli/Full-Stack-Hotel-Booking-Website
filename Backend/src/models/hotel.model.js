@@ -1,6 +1,5 @@
 import mongoose from 'mongoose'
 
-
 const HotelScheam = new mongoose.Schema({
     name: { type: String, required: true },
     type: { type: String, required: true },                  // this is besically type of the property like hotels, apartment, guest house etc    
@@ -21,8 +20,6 @@ const HotelScheam = new mongoose.Schema({
 
     }
 )
-
-
 
 const Hotel = mongoose.model("Hotel", HotelScheam)
 
