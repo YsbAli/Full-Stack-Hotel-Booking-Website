@@ -1,0 +1,194 @@
+
+import express from "express";
+import Hotel from '../models/hotel.model.js'
+import { createError } from "../../utils/error.js";
+
+const router = express.Router()
+
+
+//Create or post method
+router.post("/", async (req, resp) => {
+
+    const newHotel = new Hotel(req.body)
+
+    try {
+        const saveHotel = await newHotel.save()
+        return resp.status(200).send(saveHotel)
+    }
+    catch (err) {
+        return resp.status(500).send("Error in Hotels Post Routes", { Message: err.Message })
+    }
+})
+
+//Update Hotel
+router.patch("/:id", async (req, resp) => {
+
+    try {
+        const UpdateHotel = await Hotel.findByIdAndUpdate(req.params.id, req.body, { new: true })
+        return resp.status(200).send(UpdateHotel)
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels Update Routes", { Message: err.Message })
+    }
+})
+
+
+
+//Delete Hotel
+router.delete("/:id", async (req, resp) => {
+
+    try {
+        const DeleteHotel = await Hotel.findByIdAndDelete(req.params.id)
+        return resp.status(200).send({ Message: "Hotel Has been Deleted" })
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels Delete Routes", { Message: err.Message })
+    }
+})
+
+
+//getOne
+router.get("/:id", async (req, resp) => {
+
+    try {
+        const FindHotel = await Hotel.findById(req.params.id).lean().exec()
+        return resp.status(200).send(FindHotel)
+
+    } catch (err) {
+        return resp.status(500).send("This Error in Hotels GetOne Routes", { Message: err.Message })
+    }
+})
+
+
+
+// Getall
+router.get("/", async (req, resp, next) => {
+    try {
+        const AllHotels = await Hotel.find()
+        return resp.status(200).send(AllHotels)
+    } catch (err) {
+        next(err)
+    }
+})
+
+
+
+
+
+/*
+
+//GetAll route,,, this is for error hanlding purpose or practice only
+
+router.get("/", async (req, resp, next) => {
+
+
+    const failed = true
+    const err = new Error()
+    err.status = 404;
+    err.message = "Sorry not Found! ... this is custom error"
+    if (failed) return next(err)
+
+
+    try {
+        const AllHotels = await Hotel.find()
+        return resp.status(200).send(AllHotels)
+    } catch (err) {
+        next(err)
+    }
+})
+
+
+
+
+// Now customize the error ,, build another error function and import that custom error function and show....
+
+router.get("/", async (req, resp, next) => {
+
+    const failed = true
+    //calling the error message importing from utils/error.js file
+    const error = createError(401, "You are not Authenticates")
+
+    if (failed) return next(error)        //passing the error here
+
+    try {
+        const AllHotels = await Hotel.find()
+        return resp.status(200).send(AllHotels)
+    } catch (err) {
+        next(err)
+    }
+})
+
+
+*/
+
+
+
+
+export default router;
+
+
+
+
+
+
+
+
+
+
+// getAll
+
+// router.get("/", async (req, resp) => {
+
+//     try {
+//         const AllHotels = await Hotel.find().lean().exec()
+//         return resp.status(200).send(AllHotels)
+
+//     } catch (err) {
+//         return resp.status(500).send("This Error in Hotels GetAll Routes", { Message: err.Message })
+//     }
+// })
+
+
+
+
+
+
+//  This is for error handling
+
+
+// router.get("/", async (req, resp, next) => {
+//     // this is for handle error
+//     // const failed = true
+//     // if (failed) return next(createError(401, "You are not authenticated !"))
+//     try {
+//         const AllHotels = await Hotel.find()
+//         return resp.status(200).send(AllHotels)
+
+//     } catch (err) {
+//         // return resp.status(500).send("This Error in Hotels GetAll Routes", { Message: err.Message })
+//         next(err)
+//     }
+// })
+
+
+
+
+
+// router.get("/", async (req, resp, next) => {
+//     // this is for handle error
+//     const failed = true
+//     const err = new Error()
+//     err.status = 404;
+//     err.message = "Sorry not found!"
+//     if (failed) return next(err)
+
+//     try {
+//         const AllHotels = await Hotel.find().lean().exec()
+//         return resp.status(200).send(AllHotels)
+//     } catch (err) {
+//         next(err)
+//     }
+// })
+
+
+

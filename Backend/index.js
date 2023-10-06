@@ -78,6 +78,9 @@
 // const ConnectDB = require("./src/Configs/bd")
 // const authRoute = require("./Routes/auth")
 
+
+
+
 import express from 'express'
 import dotenv from 'dotenv'
 dotenv.config()
@@ -85,7 +88,7 @@ dotenv.config()
 import ConnectDB from './src/Configs/bd.js'
 
 import AuthRoute from "./src/Controllers//auth.controller.js"
-import HotelRoute from "./src/Controllers/hotels.js"
+import HotelRoute from './src/controllers/hotels.controller.js'
 import UserRoute from "./src/Controllers/users.controller.js"
 import RoomsRouter from "./src/Controllers/rooms.controller.js"
 
@@ -96,7 +99,7 @@ const PORT = process.env.PORT || 4000
 
 app.use(express.json())
 
-//middleware
+// Route
 app.use("/api/auth", AuthRoute)
 app.use("/api/users", UserRoute)
 app.use("/api/hotels", HotelRoute)
@@ -111,6 +114,28 @@ app.get("/", (req, resp) => {
 app.get("/user", (req, resp) => {
     return resp.send("Hello User Page")
 })
+
+
+// this is our custom error handler middleware
+
+// app.use((err,req, resp, next)=>{
+//     return resp.status(500).send("Hello error from Handler")                 // this error will show if any error happen in above code
+// next()
+// })
+
+
+//error handling middleware
+app.use((err, req, resp, next) => {
+    const errorStatus = err.status || 500
+    const errorMessage = err.message || "Something went wrong!"
+    return resp.status(errorStatus).send({
+        success: false,
+        status: errorStatus,
+        message: errorMessage,
+        stack: err.stack,
+    })
+})
+
 
 
 app.listen(PORT, () => {
