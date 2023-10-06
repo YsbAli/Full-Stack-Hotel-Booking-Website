@@ -1,4 +1,8 @@
 
+
+
+/*
+
 import express from "express";
 import Hotel from '../models/hotel.model.js'
 import { createError } from "../../utils/error.js";
@@ -124,7 +128,7 @@ router.get("/", async (req, resp, next) => {
 
 
 
-export default router;
+// export default router;
 
 
 
@@ -192,3 +196,84 @@ export default router;
 
 
 
+
+
+
+
+
+
+//  NOW WE WILL CREATE OR SEPARATE OUR CONTROLLER FOLDER SO THAT WE CAN USE THIS IN THE ROUTE FOLDER
+
+
+import Hotel from '../models/hotel.model.js'
+
+
+//create or Post
+const createHotels = async (req, resp, next) => {
+    const newHotel = new Hotel(req.body)
+    try {
+        const saveHotel = await newHotel.save()
+        return resp.status(200).send(saveHotel)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+//Update or patch
+const updateHotels = async (req, resp, next) => {
+    try {
+        const UpdateHotel = await Hotel.findByIdAndUpdate(req.params.id, req.body, { new: true })
+        return resp.status(200).send(UpdateHotel)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+const deleteHotels = async (req, resp, next) => {
+    try {
+        const DeleteHotel = await Hotel.findByIdAndDelete(req.params.id)
+        return resp.status(200).send({ Message: "Hotel Has been Deleted" })
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+
+const getHotels = async (req, resp, next) => {
+    try {
+        const AllHotels = await Hotel.findById().lean().exec()
+        return resp.status(200).send(AllHotels)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+const getAllHotels = async (req, resp, next) => {
+    try {
+        const AllHotels = await Hotel.find().lean().exec()
+        return resp.status(200).send(AllHotels)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels }

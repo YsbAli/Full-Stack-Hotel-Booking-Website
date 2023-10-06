@@ -79,6 +79,7 @@
 // const authRoute = require("./Routes/auth")
 
 
+/*
 
 
 import express from 'express'
@@ -122,6 +123,68 @@ app.get("/user", (req, resp) => {
 //     return resp.status(500).send("Hello error from Handler")                 // this error will show if any error happen in above code
 // next()
 // })
+
+
+//error handling middleware
+app.use((err, req, resp, next) => {
+    const errorStatus = err.status || 500
+    const errorMessage = err.message || "Something went wrong!"
+    return resp.status(errorStatus).send({
+        success: false,
+        status: errorStatus,
+        message: errorMessage,
+        stack: err.stack,
+    })
+})
+
+
+
+app.listen(PORT, () => {
+    ConnectDB()
+    console.log(`Connected to Port ${PORT}`)
+})
+
+
+
+*/
+
+
+
+
+
+
+
+import express from 'express'
+import dotenv from 'dotenv'
+dotenv.config()
+
+import ConnectDB from './src/Configs/bd.js'
+
+//routes
+import HotelRoute from './routes/hotel.route.js'
+import AuthRoute from './routes/auth.route.js'
+
+
+const app = express()
+const PORT = process.env.PORT || 4000
+
+app.use(express.json())
+
+//api endpoints
+app.use("/api/hotels", HotelRoute)
+app.use("/api/auth", AuthRoute)
+// app.use("/api/users", UserRoute)
+// app.use("/api/rooms", RoomsRouter)
+
+
+app.get("/", (req, resp) => {
+    return resp.send("Hello Home Page")
+})
+
+
+app.get("/user", (req, resp) => {
+    return resp.send("Hello User Page")
+})
 
 
 //error handling middleware
