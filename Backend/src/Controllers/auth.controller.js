@@ -1,54 +1,13 @@
-// import express from "express";
-// // import { Router } from "express";
 
-
-// const router = express.Router()
-
-
-// //this is for        /api/auth (this route is written in index.js file)
-// router.get("/", (req, resp) => {
-//     resp.send('Hello! this is auth route')
-// })
-
-// //this is for      /api/auth/register
-
-// router.get('/register', (req, resp) => {
-//     resp.send("Hello! This is register route")
-// })
-
-// export default router;
-
-
-
-
-
-// Fresh Code
-
-
-// import express from "express";
-// const router = express.Router()
-
-// router.get("/", (req, resp) => {
-//     resp.send('Hello! this is auth route')
-// })
-
-// router.get('/register', (req, resp) => {
-//     resp.send("Hello! This is register route")
-// })
-
-// export default router;
-
-
-
-
-
-//  Fresh Code
-
+/*
 
 import User from "../models/user.model.js"
 
+import bcrypt from 'bcryptjs'
+import { createError } from "../../utils/error.js"
 
-const register = async (req, resp, next) => {
+const Register = async (req, resp, next) => {
+
     // try {
     // const newUser = await User.create({
     //     username: req.body.username,
@@ -56,14 +15,90 @@ const register = async (req, resp, next) => {
     //     password: req.body.password
     // })
 
+    // Hashing password with bcrypt
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(req.body.password, salt)
+
     try {
-        const newUser = new User({
+        // const newUser = new User({
+        //     username: req.body.username,
+        //     email: req.body.email,
+        //     // password: req.body.password
+        //     password: hash
+        // })
+        // await newUser.save()
+
+        const newUser = await User.create({
             username: req.body.username,
             email: req.body.email,
-            password: req.body.password
+            password: hash
         })
-        await newUser.save()
-        resp.status(201).send({ Message: "User Created Successfully" })
+
+        return resp.status(201).send({ Message: "User Created Successfully", newUser })
+    }
+    catch (err) {
+        next(err)
+    }
+}
+
+
+*/
+
+
+
+
+// Fresh Code 
+
+
+import User from "../models/user.model.js"
+
+import bcrypt from 'bcryptjs'
+import { createError } from "../../utils/error.js"
+
+import JWT from 'jsonwebtoken'
+import dotenv from 'dotenv'
+
+const JWT_KEY = process.env.JWT_SECTER_KEY
+
+
+const Register = async (req, resp, next) => {
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(req.body.password, salt)
+
+    try {
+        const newUser = await User.create({
+            username: req.body.username,
+            email: req.body.email,
+            password: hash
+        })
+
+        return resp.status(201).send({ Message: "User Created Successfully", newUser })
+    }
+    catch (err) {
+        next(err)
+    }
+}
+
+
+const Login = async (req, resp, next) => {
+    try {
+        const user = await User.findOne({ email: req.body.email })
+        if (!user) return next(createError(404, "User Not Found!"))
+
+        const checkPassword = await bcrypt.compare(req.body.password, user.password)
+        if (!checkPassword) return next(createError(400, "Wrong email or password!"))
+
+        const token = JWT.sign({ id: user_id, isAdmin: user.isAdmin }, JWT_KEY)
+
+
+        // but we have to hide the password and isAdmin feild,,,so that
+
+        // const { password, isAdmin, ...otherDetails } = user           // but this or user is a whole object ,,, and user details in present only inside  " _doc "" ,, that's why we have to pass the _doc also
+
+        const { password, isAdmin, ...otherDetails } = user._doc           // now this will give me the otherdetails without password or isAdmin field
+
+        return resp.status(200).send({ Message: "Successfully Logged in", ...otherDetails })
+
     }
     catch (err) {
         next(err)
@@ -72,4 +107,4 @@ const register = async (req, resp, next) => {
 
 
 
-export { register }
+export { Register, Login }
