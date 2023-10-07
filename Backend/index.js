@@ -158,6 +158,8 @@ import express from 'express'
 import dotenv from 'dotenv'
 dotenv.config()
 
+import cookieParser from 'cookie-parser'
+
 import ConnectDB from './src/Configs/bd.js'
 
 //routes
@@ -169,6 +171,13 @@ const app = express()
 const PORT = process.env.PORT || 4000
 
 app.use(express.json())
+
+
+//cookie 
+
+app.use(cookieParser())
+
+
 
 //api endpoints
 app.use("/api/hotels", HotelRoute)
