@@ -1,4 +1,5 @@
 
+/*
 
 import express from "express";
 
@@ -30,19 +31,61 @@ router.get("/checkAdmin/:id", VerifyAdmin, (req, resp, next) => {
 
 
 
-//update user
-router.patch("/:id", updateUsers)
+//update user ,,,if user verified or token matched with user then only  the user can update
+router.patch("/:id", VerifyUser, updateUsers)
 
-//delete user
-router.delete("/:id", deleteUser)
 
-//get One
-router.get("/:id", getUsers)
+//delete user,, if user verified or token matched with user then only  the user can delete profile
+router.delete("/:id", VerifyUser, deleteUser)
 
-//get all
-router.get("/", getAllUsers)
+//get One,,,,,if user verified or token matched with user then only  the user can see profile
+router.get("/:id", VerifyUser, getUsers)
+
+//get all ,,,,anly admin can see all users list
+router.get("/", VerifyAdmin, getAllUsers)
 
 
 
 
 export default router;
+
+
+
+
+
+*/
+
+
+
+// Fresh Code .............
+
+
+
+
+
+
+import express from "express";
+
+import { deleteUser, getAllUsers, getUsers, updateUsers } from "../src/controllers/users.controller.js";
+
+import { VerifyAdmin, VerifyToken, VerifyUser } from "../utils/VerifyToken.utils.js";
+
+const router = express.Router()
+
+
+//authorization .....if user valid or not
+
+router.patch("/:id", VerifyUser, updateUsers)
+
+router.delete("/:id", VerifyUser, deleteUser)
+
+router.get("/:id", VerifyUser, getUsers)
+
+//authorization ,,,,if admin valid or not
+router.get("/", VerifyAdmin, getAllUsers)
+
+
+
+
+export default router;
+

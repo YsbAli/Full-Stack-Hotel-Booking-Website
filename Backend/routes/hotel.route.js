@@ -1,20 +1,22 @@
 
-// const express = require("express")
 import express from 'express'
-import { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels } from "../src/controllers/hotels.controller.js"
 
 const router = express.Router()
 
+import { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels } from "../src/controllers/hotels.controller.js"
+
+import { VerifyAdmin, VerifyUser, } from '../utils/VerifyToken.utils.js'
 
 
 //Post or Create
-router.post("/", createHotels)
+router.post("/", VerifyAdmin, createHotels)
+
 
 //update or Patch
-router.patch("/:id", updateHotels)
+router.patch("/:id", VerifyAdmin, updateHotels)
 
 //delete
-router.delete("/:id", deleteHotels)
+router.delete("/:id", VerifyAdmin, deleteHotels)
 
 
 //Get one

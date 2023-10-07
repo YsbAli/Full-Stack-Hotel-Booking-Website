@@ -99,9 +99,9 @@ const VerifyToken = (req, resp, next) => {
     JWT.verify(token, process.env.JWT_SECTER_KEY, (err, userinfo) => {                                // userinfo --- > { id: user._id, isAdmin: user.isAdmin }  ,which is written in token generation time or auth file
         if (err) return next(createError(403, "Invalid Token!"))
 
-        // req.userdetails = userinfo         //besically assigning new property here
-        req.user = userinfo         
-        next()                  
+        // req.userdetails = userinfo        
+        req.user = userinfo
+        next()
     })
 }
 
@@ -109,7 +109,7 @@ const VerifyToken = (req, resp, next) => {
 
 //verify user ,,authorized  user or not  ... first verify token then verify owner user or admin 
 const VerifyUser = (req, resp, next) => {
-    VerifyToken(req, resp, () => {
+    VerifyToken(req, resp, next, () => {
         if (req.user.id === req.params.id || req.user.isAdmin) {
             next()
         }
@@ -124,7 +124,7 @@ const VerifyUser = (req, resp, next) => {
 //verify Admin ,,authorized  Admin or not
 
 const VerifyAdmin = (req, resp, next) => {
-    VerifyToken(req, resp, () => {
+    VerifyToken(req, resp, next, () => {
         if (req.user.isAdmin) {
             next()
         }
