@@ -32,7 +32,7 @@ const VerifyToken = (req, resp, next) => {
 
 //verify user ,,authorized  user or not  ... first verify token then verify owner user or admin 
 const VerifyUser = (req, resp, next) => {
-    VerifyToken(req, resp, () => {
+    VerifyToken(req, resp,next, () => {
 
         //this is user info.... only user & admin can modify or delete user info or user details
         // if (req.userdetails.id === req.params.id || req.userdetails.isAdmin) {
@@ -51,7 +51,7 @@ const VerifyUser = (req, resp, next) => {
 //verify Admin ,,authorized  Admin or not
 
 const VerifyAdmin = (req, resp, next) => {
-    VerifyToken(req, resp, () => {
+    VerifyToken(req, resp, next,() => {
 
         //this is user info.... only user & admin can modify or delete user info or user details
         // if (req.userdetails.id === req.params.id || req.userdetails.isAdmin) {
