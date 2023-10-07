@@ -1,13 +1,13 @@
 
 
-import { express } from "express";
-import { deleteUser, getAllUsers, getUsers, updateUsers } from "../src/controllers/users.controller";
+import express from "express";
+import { deleteUser, getAllUsers, getUsers, updateUsers } from "../src/controllers/users.controller.js";
 
 const router = express.Router()
 
 
 //update user
-router.update("/:id", updateUsers)
+router.patch("/:id", updateUsers)
 
 //delete user
 router.delete("/:id", deleteUser)

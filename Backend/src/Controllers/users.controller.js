@@ -6,7 +6,7 @@ import User from '../models/user.model.js'
 const updateUsers = async (req, resp, next) => {
     try {
         const UpdateUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true })
-        return resp.status(200).send(UpdateUser)
+        return resp.status(200).send({ Message: "User Successfully Updated!", UpdateUser })
     }
     catch (err) {
         next(err)
@@ -32,7 +32,8 @@ const deleteUser = async (req, resp, next) => {
 //getOne user
 const getUsers = async (req, resp, next) => {
     try {
-        const OneUser = await User.findById().lean().exec()
+        const OneUser = await User.findById(req.params.id).lean().exec()
+        if (!OneUser) return resp.status(404).send({ Message: "No User Found!" })
         return resp.status(200).send(OneUser)
     }
     catch (err) {
@@ -45,6 +46,7 @@ const getUsers = async (req, resp, next) => {
 const getAllUsers = async (req, resp, next) => {
     try {
         const AllUsers = await User.find().lean().exec()
+        if (!AllUsers) return resp.status(404).send({ Message: "No User Found!" })
         return resp.status(200).send(AllUsers)
     }
     catch (err) {

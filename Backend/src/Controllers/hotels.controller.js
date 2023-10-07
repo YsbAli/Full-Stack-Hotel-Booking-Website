@@ -213,7 +213,7 @@ const createHotels = async (req, resp, next) => {
     const newHotel = new Hotel(req.body)
     try {
         const saveHotel = await newHotel.save()
-        return resp.status(200).send(saveHotel)
+        return resp.status(200).send({ Message: "Hotel has been Created", saveHotel })
     }
     catch (err) {
         next(err)
@@ -227,20 +227,19 @@ const createHotels = async (req, resp, next) => {
 const updateHotels = async (req, resp, next) => {
     try {
         const UpdateHotel = await Hotel.findByIdAndUpdate(req.params.id, req.body, { new: true })
-        return resp.status(200).send(UpdateHotel)
+        return resp.status(200).send({ Message: "Hotel has been Updated", UpdateHotel })
     }
     catch (err) {
         next(err)
     }
 
 }
-
 
 
 const deleteHotels = async (req, resp, next) => {
     try {
         const DeleteHotel = await Hotel.findByIdAndDelete(req.params.id)
-        return resp.status(200).send({ Message: "Hotel Has been Deleted" })
+        return resp.status(200).send({ Message: "Hotel Has been Deleted", DeleteHotel })
     }
     catch (err) {
         next(err)
@@ -248,12 +247,10 @@ const deleteHotels = async (req, resp, next) => {
 
 }
 
-
-
-
 const getHotels = async (req, resp, next) => {
     try {
-        const AllHotels = await Hotel.findById().lean().exec()
+        const AllHotels = await Hotel.findById(req.params.id).lean().exec()
+        if (!AllHotels) return resp.status(404).send({ Message: "No Hotel Found!" })
         return resp.status(200).send(AllHotels)
     }
     catch (err) {
@@ -266,6 +263,7 @@ const getHotels = async (req, resp, next) => {
 const getAllHotels = async (req, resp, next) => {
     try {
         const AllHotels = await Hotel.find().lean().exec()
+        if (!AllHotels) return resp.status(404).send({ Message: "No Hotel Found!" })
         return resp.status(200).send(AllHotels)
     }
     catch (err) {

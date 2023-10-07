@@ -165,6 +165,7 @@ import ConnectDB from './src/Configs/bd.js'
 //routes
 import HotelRoute from './routes/hotel.route.js'
 import AuthRoute from './routes/auth.route.js'
+import UserRoute from './routes/user.route.js'
 
 
 const app = express()
@@ -182,7 +183,7 @@ app.use(cookieParser())
 //api endpoints
 app.use("/api/hotels", HotelRoute)
 app.use("/api/auth", AuthRoute)
-// app.use("/api/users", UserRoute)
+app.use("/api/users", UserRoute)
 // app.use("/api/rooms", RoomsRouter)
 
 
