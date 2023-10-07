@@ -1,5 +1,4 @@
 
-
 // const express = require("express")
 import express from 'express'
 import { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels } from "../src/controllers/hotels.controller.js"
