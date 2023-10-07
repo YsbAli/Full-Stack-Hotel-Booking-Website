@@ -46,7 +46,7 @@ const getUsers = async (req, resp, next) => {
 const getAllUsers = async (req, resp, next) => {
     try {
         const AllUsers = await User.find().lean().exec()
-        if (!AllUsers) return resp.status(404).send({ Message: "No User Found!" })
+        if (AllUsers === 0) return resp.status(404).send({ Message: "No User Found!" })
         return resp.status(200).send(AllUsers)
     }
     catch (err) {

@@ -263,7 +263,7 @@ const getHotels = async (req, resp, next) => {
 const getAllHotels = async (req, resp, next) => {
     try {
         const AllHotels = await Hotel.find().lean().exec()
-        if (!AllHotels) return resp.status(404).send({ Message: "No Hotel Found!" })
+        if (AllHotels === 0) return resp.status(404).send({ Message: "No Hotel Found!" })
         return resp.status(200).send(AllHotels)
     }
     catch (err) {
@@ -271,7 +271,6 @@ const getAllHotels = async (req, resp, next) => {
     }
 
 }
-
 
 
 export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels }

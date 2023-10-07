@@ -11,11 +11,9 @@ const createRoom = async (req, resp, next) => {
     const newRoom = new Room(req.body)
 
     try {
-
         //creating and saving room
         const savedRoom = await newRoom.save()
         try {
-
             //updating Hetol model's room field with savedRoom's id or room's id
             await Hotel.findByIdAndUpdate(hotelId, { $push: { rooms: savedRoom._id } })
         }
@@ -25,7 +23,7 @@ const createRoom = async (req, resp, next) => {
         }
 
         //returning the rooms here
-        return resp.status(201).send(savedRoom)
+        return resp.status(201).send({ Message: "Room has been created Successfully", savedRoom })
 
     }
     catch (err) {
@@ -39,7 +37,7 @@ const createRoom = async (req, resp, next) => {
 const updateRoom = async (req, resp, next) => {
     try {
         const UpdateRoom = await Room.findByIdAndUpdate(req.params.id, req.body, { new: true })
-        return resp.status(200).send({ Message: "Hotel has been Updated", UpdateRoom })
+        return resp.status(200).send({ Message: "Room has been Updated", UpdateRoom })
     }
     catch (err) {
         next(err)
@@ -47,11 +45,21 @@ const updateRoom = async (req, resp, next) => {
 
 }
 
-//delete room
+//delete room  ---> for deleting room we have to pass the pass the hotelid also,,,,so we need to pass the room id and the hotel id also to delete the room
+
 const deleteRoom = async (req, resp, next) => {
+
+    const hotelId = req.params.hotelid
+
     try {
         const DeleteRoom = await Room.findByIdAndDelete(req.params.id)
-        return resp.status(200).send({ Message: "Hotel Has been Deleted", DeleteRoom })
+        try {
+            await Hotel.findByIdAndUpdate(hotelId, { $pull: { rooms: req.params.id } })
+        }
+        catch (err) {
+            next(err)
+        }
+        return resp.status(200).send({ Message: "Room Has been Deleted", DeleteRoom })
     }
     catch (err) {
         next(err)
@@ -62,9 +70,9 @@ const deleteRoom = async (req, resp, next) => {
 //getone room
 const getRoom = async (req, resp, next) => {
     try {
-        const AllRooms = await Room.findById(req.params.id).lean().exec()
-        if (!AllRooms) return resp.status(404).send({ Message: "No Room Found!" })
-        return resp.status(200).send(AllRooms)
+        const OneRoom = await Room.findById(req.params.id).lean().exec()
+        if (!OneRoom) return resp.status(404).send({ Message: "No Room Found!" })
+        return resp.status(200).send(OneRoom)
     }
     catch (err) {
         next(err)
@@ -76,7 +84,7 @@ const getRoom = async (req, resp, next) => {
 const getAllRooms = async (req, resp, next) => {
     try {
         const AllRooms = await Room.find().lean().exec()
-        if (!AllRooms) return resp.status(404).send({ Message: "No Room Found!" })
+        if (AllRooms === 0) return resp.status(404).send({ Message: "No Room Found!" })
         return resp.status(200).send(AllRooms)
     }
     catch (err) {
