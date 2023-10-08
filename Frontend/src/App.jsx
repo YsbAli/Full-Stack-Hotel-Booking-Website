@@ -1,8 +1,18 @@
+import { Routes, Route } from "react-router-dom";
+import { Home } from "./Pages/Home/Home";
+import HotelsList from "./Pages/Hotels List/HotelsList";
+import HotelDetails from "./Pages/HotelDetails/HotelDetails";
 
 function App() {
   return (
     <div>
-      <h1>Hello World!</h1>
+      <Routes>
+        <Route path="/" element={<Home />}></Route>
+        <Route path="/hotels" element={<HotelsList />}>
+        </Route>
+        <Route path="/hotels/:id" element={<HotelDetails />}>
+        </Route>
+      </Routes>
     </div>
   );
 }
