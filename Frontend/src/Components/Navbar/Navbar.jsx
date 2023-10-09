@@ -1,5 +1,6 @@
 import "./Navbar.css";
 
+
 function Navbar() {
   return (
     <div className="navbar">
@@ -7,7 +8,7 @@ function Navbar() {
         <span className="logo">GreateBooking</span>
         <div className="btn-items">
           <button className="navbtn">Register</button>
-          <button className="navbtn">Login</button>
+          <button className="navbtn"> Login </button>
         </div>
       </div>
     </div>
