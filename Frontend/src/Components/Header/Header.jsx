@@ -49,6 +49,13 @@ function Header({ type }) {
             </p>
             <button className="header-btn">Sign in/Register</button>
             <HeaderSearch />
+
+            {/* <div className="checkbox">
+              <input type="checkbox" name="" id="" />
+              <label htmlFor="">I'm looking for flight</label>
+              <input type="checkbox" name="" id="" />
+              <label htmlFor="">I'm traveling for work</label>
+            </div> */}
           </>
         )}
       </div>

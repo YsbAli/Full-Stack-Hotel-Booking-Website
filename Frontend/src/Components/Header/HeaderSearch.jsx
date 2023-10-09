@@ -46,117 +46,121 @@ function HeaderSearch() {
   };
 
   return (
-    <div className="headerSearch">
-      <div className="HeaderSearch-Items">
-        <FaBed className="headerIcon" />
-        <input
-          type="text"
-          className="HeaderSearch-input"
-          placeholder="What is your Favoite Place ?"
-        />
-      </div>
-      <div className="HeaderSearch-Items">
-        <FcCalendar className="headerIcon" />
-
-        <span
-          onClick={() => setOpenDate(!openDate)}
-          className="Header-search-text"
-        >{`${format(date[0].startDate, "dd/MM/yyyy")} to ${format(
-          date[0].endDate,
-          "dd/MM/yyyy"
-        )}`}</span>
-
-        {openDate && (
-          <DateRange
-            className="date"
-            editableDateInputs={true}
-            onChange={(item) => setDate([item.selection])}
-            moveRangeOnFirstSelection={false}
-            ranges={date}
+    <>
+      <div className="headerSearch">
+        <div className="HeaderSearch-Items">
+          <FaBed className="headerIcon" />
+          <input
+            type="text"
+            className="HeaderSearch-input"
+            placeholder="What is your Favoite Place ?"
           />
-        )}
-      </div>
-      <div className="HeaderSearch-Items">
-        <BsFillPersonFill className="headerIcon" />
-        <span
-          onClick={() => setOpenDetails(!openDetails)}
-          className="Header-search-text"
-        >{`${bookingDetails.adult} adult - ${bookingDetails.children} children - ${bookingDetails.room} room `}</span>
+        </div>
+        <div className="HeaderSearch-Items">
+          <FcCalendar className="headerIcon" />
 
-        {openDetails && (
-          <div className="options">
-            <div className="options-items">
-              <span className="option-text">Adult</span>
-              <div className="optionCounter">
-                <button
-                  disabled={bookingDetails.adult <= 1}
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("adult", "dec")}
-                >
-                  -
-                </button>
-                <span className="option-counter-number">
-                  {bookingDetails.adult}
-                </span>
-                <button
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("adult", "inc")}
-                >
-                  +
-                </button>
+          <span
+            onClick={() => setOpenDate(!openDate)}
+            className="Header-search-text"
+          >{`${format(date[0].startDate, "dd/MM/yyyy")} to ${format(
+            date[0].endDate,
+            "dd/MM/yyyy"
+          )}`}</span>
+
+          {openDate && (
+            <DateRange
+              className="date"
+              editableDateInputs={true}
+              onChange={(item) => setDate([item.selection])}
+              moveRangeOnFirstSelection={false}
+              ranges={date}
+            />
+          )}
+        </div>
+        <div className="HeaderSearch-Items">
+          <BsFillPersonFill className="headerIcon" />
+          <span
+            onClick={() => setOpenDetails(!openDetails)}
+            className="Header-search-text"
+          >{`${bookingDetails.adult} adult - ${bookingDetails.children} children - ${bookingDetails.room} room `}</span>
+
+          {openDetails && (
+            <div className="options">
+              <div className="options-items">
+                <span className="option-text">Adult</span>
+                <div className="optionCounter">
+                  <button
+                    disabled={bookingDetails.adult <= 1}
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("adult", "dec")}
+                  >
+                    -
+                  </button>
+                  <span className="option-counter-number">
+                    {bookingDetails.adult}
+                  </span>
+                  <button
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("adult", "inc")}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div className="options-items">
+                <span className="option-text">Children</span>
+                <div className="optionCounter">
+                  <button
+                    disabled={bookingDetails.children <= 0}
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("children", "dec")}
+                  >
+                    -
+                  </button>
+                  <span className="option-counter-number">
+                    {bookingDetails.children}
+                  </span>
+                  <button
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("children", "inc")}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div className="options-items">
+                <span className="option-text">Room</span>
+                <div className="optionCounter">
+                  <button
+                    disabled={bookingDetails.room <= 1}
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("room", "dec")}
+                  >
+                    -
+                  </button>
+                  <span className="option-counter-number">
+                    {bookingDetails.room}
+                  </span>
+                  <button
+                    className="option-counter-btn"
+                    onClick={() => HandleSubmitDetails("room", "inc")}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
             </div>
-
-            <div className="options-items">
-              <span className="option-text">Children</span>
-              <div className="optionCounter">
-                <button
-                  disabled={bookingDetails.children <= 0}
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("children", "dec")}
-                >
-                  -
-                </button>
-                <span className="option-counter-number">
-                  {bookingDetails.children}
-                </span>
-                <button
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("children", "inc")}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            <div className="options-items">
-              <span className="option-text">Room</span>
-              <div className="optionCounter">
-                <button
-                  disabled={bookingDetails.room <= 1}
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("room", "dec")}
-                >
-                  -
-                </button>
-                <span className="option-counter-number">
-                  {bookingDetails.room}
-                </span>
-                <button
-                  className="option-counter-btn"
-                  onClick={() => HandleSubmitDetails("room", "inc")}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
+        <div className="HeaderSearch-Items">
+          <button className="Header-btn">Search</button>
+        </div>
       </div>
-      <div className="HeaderSearch-Items">
-        <button className="Header-btn">Search</button>
-      </div>
-    </div>
+
+
+    </>
   );
 }
 

@@ -1,0 +1,29 @@
+.container {
+  width: 100%;
+  max-width: 1024px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  /* this is for calender components */
+  z-index: 1;
+}
+
+.image-container {
+  /* border: 1px solid red; */
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  height: 250px;
+}
+
+.hotel-images {
+  width: 100%;
+  object-fit: cover;
+}
+
+.img-titles {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
