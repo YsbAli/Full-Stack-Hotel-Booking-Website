@@ -4,13 +4,18 @@
   background-color: #003580;
   color: white;
   position: relative;
-
 }
 
 .headerContainer {
   width: 100%;
   max-width: 1024px;
   margin: 20px 0px 100px 0px;
+}
+
+/* This is for hetel details page */
+
+.headerContainer.listmode {
+  margin: 20px 0px 0px 0px;
 }
 
 .header-list {

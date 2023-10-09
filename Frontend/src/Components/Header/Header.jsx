@@ -5,10 +5,14 @@ import { AiFillCar } from "react-icons/ai";
 import { BiSolidTaxi } from "react-icons/bi";
 import HeaderSearch from "./HeaderSearch";
 
-function Header() {
+function Header({ type }) {
   return (
     <div className="header">
-      <div className="headerContainer">
+      <div
+        className={
+          type === "showlist" ? "headerContainer listmode" : "headerContainer"
+        }
+      >
         <div className="header-list">
           <div className="h-list-items active">
             {/* <FaHotel /> */}
@@ -32,13 +36,21 @@ function Header() {
             <span>Airport taxis</span>
           </div>
         </div>
-        <h1 className="headerTitle">A Lifetime of discounts? It's Genius.</h1>
-        <p className="headerDesc">
-          Get Rewared For Your Travel - Unlock instant saving of 10% discounts
-          with a Free GreateHotel Accound!
-        </p>
-        <button className="header-btn">Sign in/Register</button>
-        <HeaderSearch/>
+
+        {/* This is will not show in the hotel list page */}
+        {type !== "showlist" && (
+          <>
+            <h1 className="headerTitle">
+              A Lifetime of discounts? It's Genius.
+            </h1>
+            <p className="headerDesc">
+              Get Rewared For Your Travel - Unlock instant saving of 10%
+              discounts with a Free GreateHotel Accound!
+            </p>
+            <button className="header-btn">Sign in/Register</button>
+            <HeaderSearch />
+          </>
+        )}
       </div>
     </div>
   );

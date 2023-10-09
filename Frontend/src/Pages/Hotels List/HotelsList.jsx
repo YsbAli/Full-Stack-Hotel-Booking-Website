@@ -1,8 +1,11 @@
+import Navbar from "../../Components/Navbar/Navbar";
+import Header from "../../Components/Header/Header";
 
 function HotelsList() {
   return (
     <div>
-      <h1>Hotels List</h1>
+      <Navbar />
+      <Header type="showlist" />
     </div>
   );
 }
