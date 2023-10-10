@@ -44,7 +44,7 @@ function footer() {
 
           <ul className="footer-ul">
             <li className="list-item">Coronavirus (COVID-19) FAQs</li>
-            <li className="list-item">About Booking.com</li>
+            <li className="list-item">About Great Booking</li>
             <li className="list-item">Customer Service Help</li>
             <li className="list-item">Partner help</li>
             <li className="list-item">Careers</li>
@@ -94,7 +94,7 @@ function footer() {
           <h3>
             ❤️Made By
             <Link target="_black" to="https://github.com/YsbAli">
-              <span className="name">Yousub Ali </span>
+              <span className="name">  Yousub Ali </span>
             </Link>
             ❤️
           </h3>

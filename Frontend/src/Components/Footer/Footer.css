@@ -21,12 +21,9 @@
   color: rgb(0, 0, 82);
 }
 
-.footer-ul>li:hover{
+.footer-ul > li:hover {
   transform: scale(1.1);
 }
-
-
-
 
 .footer-text {
   display: flex;
@@ -63,7 +60,6 @@
 .name {
   color: rgb(0, 15, 153);
   font-size: 20px;
-  list-style: none;
   -webkit-transform: scale(1);
   transform: scale(1);
   -webkit-transition: 0.3s ease-in-out;

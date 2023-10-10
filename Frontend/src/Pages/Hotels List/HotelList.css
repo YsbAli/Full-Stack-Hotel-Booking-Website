@@ -1,0 +1,60 @@
+.ListContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.ListWrapper {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 1024px;
+}
+
+.listSearch {
+  background-color: #febb02;
+  flex: 1;
+  border-radius: 10px;
+  padding: 10px;
+  top: 10px;
+  position: sticky;
+}
+
+.Search-title {
+  font-size: 25px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.SearchItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.SearchItem > label {
+  font-size: 14px;
+  color: grey;
+}
+
+.SearchItem > input {
+  height: 30px;
+  border: none;
+  padding: 5px;
+  font-size: 1rem;
+}
+
+.SearchItem > span {
+  height: 30px;
+  padding: 5px;
+  font-size: 1rem;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.listSearchItems {
+  flex: 3;
+}

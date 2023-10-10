@@ -11,13 +11,14 @@ import { format } from "date-fns";
 
 import { DateRange } from "react-date-range";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function HeaderSearch() {
-  //for open calender and select date
-  const [openDate, setOpenDate] = useState(false);
-  const [openDetails, setOpenDetails] = useState(false);
+  const [place, setPlace] = useState();
+  const navigate = useNavigate();
 
   //for set the person details
+  const [openDetails, setOpenDetails] = useState(false);
   const [bookingDetails, setBookingDetails] = useState({
     adult: 1,
     children: 0,
@@ -25,6 +26,7 @@ function HeaderSearch() {
   });
 
   //date
+  const [openDate, setOpenDate] = useState(false);
   const [date, setDate] = useState([
     {
       startDate: new Date(),
@@ -45,6 +47,13 @@ function HeaderSearch() {
     });
   };
 
+  //this data will go when the search button clicked with given place, date, details
+  const HandleSearch = () => {
+    navigate("/hotels", {
+      state: { place, date, bookingDetails },
+    });
+  };
+
   return (
     <>
       <div className="headerSearch">
@@ -54,6 +63,7 @@ function HeaderSearch() {
             type="text"
             className="HeaderSearch-input"
             placeholder="What is your Favoite Place ?"
+            onChange={(e) => setPlace(e.target.value)}
           />
         </div>
         <div className="HeaderSearch-Items">
@@ -74,6 +84,7 @@ function HeaderSearch() {
               onChange={(item) => setDate([item.selection])}
               moveRangeOnFirstSelection={false}
               ranges={date}
+              minDate={new Date()}
             />
           )}
         </div>
@@ -155,11 +166,11 @@ function HeaderSearch() {
           )}
         </div>
         <div className="HeaderSearch-Items">
-          <button className="Header-btn">Search</button>
+          <button className="Header-btn" onClick={HandleSearch}>
+            Search
+          </button>
         </div>
       </div>
-
-
     </>
   );
 }
