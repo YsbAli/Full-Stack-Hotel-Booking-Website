@@ -7,7 +7,7 @@ import {
   AiFillYoutube,
 } from "react-icons/ai";
 
-function footer({ ...liItems }) {
+function footer() {
   return (
     <>
       <div className="footerMain">
@@ -54,7 +54,6 @@ function footer({ ...liItems }) {
 
           <ul className="footer-ul">
             <li className="list-item">Customer Service Help</li>
-            <li className="list-item icons"></li>
             <li className="list-item">Customer Service Help</li>
             <li className="list-item">Partner help</li>
             <li className="list-item">Careers</li>
@@ -93,7 +92,7 @@ function footer({ ...liItems }) {
         <div className="footer-text">
           <h2>Copyright @ 2023 Great Booking</h2>
           <h3>
-            ❤️Made By{" "}
+            ❤️Made By
             <Link target="_black" to="https://github.com/YsbAli">
               <span className="name">Yousub Ali </span>
             </Link>
