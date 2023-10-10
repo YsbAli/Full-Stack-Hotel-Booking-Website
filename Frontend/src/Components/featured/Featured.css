@@ -5,8 +5,3 @@
   justify-content: space-between;
   gap: 20px;
 }
-
-.image-Container {
-  width: 100%;
-  object-fit: cover;
-}

@@ -6,17 +6,17 @@ function Featured() {
     <>
       <div className="container">
         <Image
-          url="../../../public/Image/pic1.webp"
+          url="../../../Image/pic8.jpeg"
           title="Ellora Hotel"
           desc="123 Properties"
         />
         <Image
-          url="../../../public/Image/pic2.webp"
+          url="../../../Image/pic2.webp"
           title="Rese Hotel"
           desc="456 Guest House"
         />
         <Image
-          url="../../../public/Image/pic3.jpeg"
+          url="../../../Image/pic3.jpeg"
           title="Garden Hotel"
           desc="876 Apartment"
         />
