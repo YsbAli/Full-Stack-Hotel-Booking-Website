@@ -4,67 +4,6 @@ import "./GuestHouse.css";
 function GuestHouse() {
   return (
     <>
-      {/* <div className="guestHouseContainer">
-        <div className="itemContainer">
-          <img
-            src="https://images.pexels.com/photos/1543447/pexels-photo-1543447.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-            alt=""
-            className="img"
-          />
-          <span className="ghName">Apart Bijoya Apartment</span>
-          <span className="ghCity">Kolkata</span>
-          <span className="ghPrice">Starting from Rs 10000</span>
-          <div className="ghRating">
-            <button>8.9</button>
-            <span>Excellent</span>
-          </div>
-        </div>
-
-        <div className="itemContainer">
-          <img
-            src="https://images.pexels.com/photos/271795/pexels-photo-271795.jpeg?auto=compress&cs=tinysrgb&w=400&lazy=load"
-            alt=""
-            className="img"
-          />
-          <span className="ghName">Apart Bijoya Apartment</span>
-          <span className="ghCity">Kolkata</span>
-          <span className="ghPrice">Rs 10000</span>
-          <div className="ghRating">
-            <button>8.9</button>
-            <span>Excellent</span>
-          </div>
-        </div>
-
-        <div className="itemContainer">
-          <img
-            src="https://images.pexels.com/photos/12261363/pexels-photo-12261363.jpeg?auto=compress&cs=tinysrgb&w=400&lazy=load"
-            alt=""
-            className="img"
-          />
-          <span className="ghName">Apart Bijoya Apartment</span>
-          <span className="ghCity">Kolkata</span>
-          <span className="ghPrice">Rs 10000</span>
-          <div className="ghRating">
-            <button>8.9</button>
-            <span>Excellent</span>
-          </div>
-        </div>
-
-        <div className="itemContainer">
-          <img
-            src="https://images.pexels.com/photos/6970065/pexels-photo-6970065.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-            alt=""
-            className="img"
-          />
-          <span className="ghName">Apart Bijoya Apartment</span>
-          <span className="ghCity">Kolkata</span>
-          <span className="ghPrice">Rs 10000</span>
-          <div className="ghRating">
-            <button>8.9</button>
-            <span>Excellent</span>
-          </div>
-        </div>
-      </div> */}
       <div className="MainContainer">
         <GHAll
           url="https://images.pexels.com/photos/6970065/pexels-photo-6970065.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
