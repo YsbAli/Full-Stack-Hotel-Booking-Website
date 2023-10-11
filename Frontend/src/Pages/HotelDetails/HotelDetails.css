@@ -1,0 +1,132 @@
+.hotelContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.hotelWrapper {
+  width: 100%;
+  max-width: 1024px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.bookNow {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0071c2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hotelTitle {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.hotelAddress {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.h-location {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hotelDistance {
+  color: #0071c2;
+  font-weight: 500;
+}
+
+.PriceHighlight {
+  font-size: 20px;
+  font-weight: 500;
+  color: green;
+}
+
+.hotelImages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.hotelImageWrapper {
+  width: 33%;
+}
+
+.h-img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Hotel Details Page */
+
+.h-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.h-detailstext {
+  display: flex;
+  flex: 3;
+  flex-direction: column;
+}
+
+.h-title {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.h-desc {
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.rightSideDetails {
+  flex: 1;
+  background-color: #ebf3ff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: max-content;
+  border-radius: 5px;
+}
+
+.rightSideDetails > h1 {
+  font-size: 20px;
+  color: grey;
+}
+
+.rightSideDetails > span {
+  font-size: 16px;
+}
+
+.rightSideDetails > h2 {
+  font-weight: 300;
+}
+
+.rightSideDetails > button {
+  right: 0;
+  top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0071c2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
