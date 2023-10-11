@@ -2,11 +2,20 @@ import "./HotelDetails.css";
 import Navbar from "../../Components/Navbar/Navbar";
 import Header from "../../Components/Header/Header";
 import { FaLocationDot } from "react-icons/fa6";
+import {
+  AiOutlineArrowLeft,
+  AiOutlineArrowRight,
+  AiOutlineFullscreenExit,
+} from "react-icons/ai";
 
 import FooterMail from "../../Components/FooterMailCom/FooterMail";
 import Footer from "../../Components/Footer/Footer";
+import { useState } from "react";
 
 function HotelDetails() {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [openSlider, setOpenSlider] = useState(false);
+
   const Hotelimages = [
     {
       src: "https://cf.bstatic.com/xdata/images/hotel/square600/477277806.webp?k=61a4697e0e52544cb03b732db7ed9425b4e07eaad025add25274f6bc913a50c0&o=",
@@ -35,6 +44,20 @@ function HotelDetails() {
     },
   ];
 
+  const HandleOpenSlide = (i) => {
+    setSlideIndex(i);
+    setOpenSlider(true);
+  };
+
+  const HandleMoveSlider = (direction) => {
+    let newSlideIndex;
+    if (direction === "left") {
+      newSlideIndex = slideIndex === 0 ? 5 : slideIndex - 1;
+    }
+    newSlideIndex = slideIndex === 5 ? 0 : slideIndex + 1;
+    setSlideIndex(newSlideIndex);
+  };
+
   return (
     <>
       <div>
@@ -42,6 +65,34 @@ function HotelDetails() {
         <Header type="showlist" />
 
         <div className="hotelContainer">
+          {/* Slider  */}
+
+          {openSlider && (
+            <div className="ImageSlider">
+              <AiOutlineFullscreenExit
+                className="close"
+                onClick={() => setOpenSlider(false)}
+              />
+
+              <div className="sliderWrapper">
+                <AiOutlineArrowLeft
+                  className="arrow"
+                  onClick={() => HandleMoveSlider("left")}
+                />
+                <img
+                  className="sliderImg"
+                  src={Hotelimages[slideIndex].src}
+                  alt=""
+                />
+                <AiOutlineArrowRight
+                  className="arrow"
+                  onClick={() => HandleMoveSlider("right")}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Imaegs Wrapper*/}
           <div className="hotelWrapper">
             <button className="bookNow">Reserve or Book Now!</button>
             <h1 className="hotelTitle">Royal Garden </h1>
@@ -57,9 +108,14 @@ function HotelDetails() {
               complementary
             </span>
             <div className="hotelImages">
-              {Hotelimages.map((i) => (
+              {Hotelimages.map((item, i) => (
                 <div key={i} className="hotelImageWrapper">
-                  <img src={i.src} alt={i.alt} className="h-img" />
+                  <img
+                    onClick={() => HandleOpenSlide(i)}
+                    src={item.src}
+                    alt={item.alt}
+                    className="h-img"
+                  />
                 </div>
               ))}
             </div>
