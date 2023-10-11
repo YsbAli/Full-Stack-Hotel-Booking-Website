@@ -22,6 +22,9 @@ const Home = () => {
 
         {/* FooterMail Section */}
 
+        <h1 className="home-title">Browse by property type</h1>
+        <PropertyList />
+
         <FooterMail />
         <Footer />
       </div>

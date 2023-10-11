@@ -17,6 +17,7 @@ function HotelsList() {
   const [bookingDetails, setbookingDetails] = useState(
     location.state.bookingDetails
   );
+  const [openDate, setOpenDate] = useState(false);
 
   return (
     <div>
@@ -33,16 +34,67 @@ function HotelsList() {
             </div>
             <div className="SearchItem">
               <label htmlFor="">Check in Date</label>
-              <span>{`${format(date[0].startDate, "dd/MM/yyyy")} to ${format(
-                date[0].endDate,
+              <span onClick={() => setOpenDate(!openDate)}>{`${format(
+                date[0].startDate,
                 "dd/MM/yyyy"
-              )}`}</span>
-              <DateRange
-                onChange={(i) => setDate([i.selection])}
-                minDate={new Date()}
-                ranges={date}
-              />
+              )} to ${format(date[0].endDate, "dd/MM/yyyy")}`}</span>
+              {openDate && (
+                <DateRange
+                  onChange={(i) => setDate([i.selection])}
+                  minDate={new Date()}
+                  ranges={date}
+                />
+              )}
             </div>
+            <div className="SearchItem">
+              <label htmlFor="" className="Details">
+                Details
+              </label>
+              <div className="SearchListItem">
+                <span className="searchText">
+                  Min price <small>per night</small>
+                </span>
+                <input type="number" className="searchIteminput" />
+              </div>
+
+              <div className="SearchListItem">
+                <span className="searchText">
+                  Max price <small>per night</small>
+                </span>
+                <input type="number" className="searchIteminput" />
+              </div>
+
+              <div className="SearchListItem">
+                <span className="searchText">Adult</span>
+                <input
+                  type="number"
+                  className="searchIteminput"
+                  placeholder={bookingDetails.adult}
+                  min={1}
+                />
+              </div>
+
+              <div className="SearchListItem">
+                <span className="searchText">Children</span>
+                <input
+                  type="number"
+                  className="searchIteminput"
+                  placeholder={bookingDetails.children}
+                  min={0}
+                />
+              </div>
+
+              <div className="SearchListItem">
+                <span className="searchText">Room</span>
+                <input
+                  type="number"
+                  className="searchIteminput"
+                  placeholder={bookingDetails.room}
+                  min={1}
+                />
+              </div>
+            </div>
+            <button className="Search-btn">Search</button>
           </div>
           <div className="listSearchItems">Search Items</div>
         </div>

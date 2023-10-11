@@ -34,7 +34,7 @@
 }
 
 .SearchItem > label {
-  font-size: 14px;
+  font-size: 18px;
   color: grey;
 }
 
@@ -53,8 +53,44 @@
   display: flex;
   align-items: center;
   cursor: pointer;
+  border-radius: 5px;
 }
 
 .listSearchItems {
   flex: 3;
+}
+
+.SearchListItem {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: grey;
+  font-size: 12px;
+}
+
+.Details {
+  /* margin: auto; */
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+input {
+  border-radius: 5px;
+}
+
+.searchIteminput {
+  width: 60px;
+  height: 20px;
+}
+
+.Search-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 20px;
+  font-weight: 500;
+  color: white;
+  background-color: #0071c2;
+  cursor: pointer;
+  border: none;
 }
