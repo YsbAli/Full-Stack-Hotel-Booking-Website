@@ -3,6 +3,9 @@ import Navbar from "../../Components/Navbar/Navbar";
 import Header from "../../Components/Header/Header";
 import { FaLocationDot } from "react-icons/fa6";
 
+import FooterMail from "../../Components/FooterMailCom/FooterMail";
+import Footer from "../../Components/Footer/Footer";
+
 function HotelDetails() {
   const Hotelimages = [
     {
@@ -93,6 +96,8 @@ function HotelDetails() {
               </div>
             </div>
           </div>
+          <FooterMail />
+          <Footer />
         </div>
       </div>
     </>
