@@ -18,6 +18,7 @@
   padding: 10px;
   top: 10px;
   position: sticky;
+  height: max-content;
 }
 
 .Search-title {

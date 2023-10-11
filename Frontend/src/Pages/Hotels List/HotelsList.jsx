@@ -7,6 +7,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { format } from "date-fns";
 import { DateRange } from "react-date-range";
+import SearchItem from "./SearchItem";
 
 function HotelsList() {
   const location = useLocation();
@@ -96,7 +97,16 @@ function HotelsList() {
             </div>
             <button className="Search-btn">Search</button>
           </div>
-          <div className="listSearchItems">Search Items</div>
+          <div className="listSearchItems">
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+            <SearchItem />
+          </div>
         </div>
       </div>
 
