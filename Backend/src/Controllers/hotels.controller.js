@@ -274,6 +274,8 @@ const getAllHotels = async (req, resp, next) => {
 
 
 
+/*
+
 //Count Cities hotels  ,,,,Count how many hotels is a perticular city
 
 const CityHotels = async (req, resp, next) => {
@@ -283,11 +285,11 @@ const CityHotels = async (req, resp, next) => {
 
 
     try {
-        const AllHotels = await Promise.all((cities.map(city => {                     // trying to find multiple items like multiple cities ,,, that's why ----> Promise.all
+        const sortedData = await Promise.all((cities.map(city => {                     // trying to find multiple items like multiple cities ,,, that's why ----> Promise.all
             return Hotel.countDocuments({ city: city })                  // it will find all the documentw with that city
         })))
 
-        return resp.status(500).send(AllHotels)
+        return resp.status(500).send(sortedData)
 
     }
     catch (err) {
@@ -295,6 +297,32 @@ const CityHotels = async (req, resp, next) => {
     }
 
 }
+
+
+*/
+
+
+
+
+
+const CityHotels = async (req, resp, next) => {
+
+    const cities = req.query.cities.split(",")                               // http://localhost:8080/api/hotels/CityHotels?cities=Cob, Kol, Bangaluru 
+    try {
+        const sortedData = await Promise.all((cities.map(city => {
+            return Hotel.countDocuments({ city: city })
+        })))
+
+        return resp.status(500).send(sortedData)
+
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
 
 
 //Count Type Hotels or count by type..... count how many hotel in that perticuler type
