@@ -305,7 +305,7 @@ const CityHotels = async (req, resp, next) => {
 const CityHotels = async (req, resp, next) => {
 
     const cities = req.query.cities.split(",")                               // http://localhost:8080/api/hotels/CityHotels?cities=Cob, Kol, Bangaluru 
-    console.log(cities)
+    // console.log(cities)
     try {
         const resultData = await Promise.all((cities.map(city => {
             // return Hotel.find({ city: city }).length
@@ -326,18 +326,28 @@ const CityHotels = async (req, resp, next) => {
 
 //Count Type Hotels or count by type..... count how many hotel in that perticuler type
 
-const TypeHotels = async (req, resp, next) => {
+const CountByType = async (req, resp, next) => {
     try {
-        const AllHotels = await Hotel.find().lean().exec()
-        if (AllHotels === 0) return resp.status(404).send({ Message: "No Hotel Found!" })
-        return resp.status(200).send(AllHotels)
+        const CountHotel = await Hotel.countDocuments({ type: "Hotel" })
+        const CountApertment = await Hotel.countDocuments({ type: "Apartment" })
+        const CountResorts = await Hotel.countDocuments({ type: "Resorts" })
+        const CountVilla = await Hotel.countDocuments({ type: "Villa" })
+        const CountGH = await Hotel.countDocuments({ type: "GuestHouse" })
+
+        const CountAll = [
+            { type: "Hotel", count: CountHotel },
+            { type: "Apartment", count: CountApertment },
+            { type: "Resorts", count: CountResorts },
+            { type: "Villa", count: CountVilla },
+            { type: "GuestHouse", count: CountGH },
+        ]
+        return resp.status(200).send(CountAll)
     }
     catch (err) {
         next(err)
     }
-
 }
 
 
 
-export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels }
+export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels, CountByType }

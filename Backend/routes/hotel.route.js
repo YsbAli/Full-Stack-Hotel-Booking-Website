@@ -3,7 +3,7 @@ import express from 'express'
 
 const router = express.Router()
 
-import { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels } from "../src/controllers/hotels.controller.js"
+import { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels, CountByType } from "../src/controllers/hotels.controller.js"
 
 import { VerifyAdmin, VerifyUser, } from '../utils/VerifyToken.utils.js'
 
@@ -31,7 +31,7 @@ router.get("/", getAllHotels)
 
 
 router.get("/ByCity", CityHotels)
-router.get("/Bytype",)
+router.get("/ByType", CountByType)
 
 
 export default router
