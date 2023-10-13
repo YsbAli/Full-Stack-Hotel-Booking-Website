@@ -8,10 +8,8 @@ function App() {
     <div>
       <Routes>
         <Route path="/" element={<Home />}></Route>
-        <Route path="/hotels" element={<HotelsList />}>
-        </Route>
-        <Route path="/hotels/:id" element={<HotelDetails />}>
-        </Route>
+        <Route path="/hotels" element={<HotelsList />}></Route>
+        <Route path="/hotels/:id" element={<HotelDetails />}></Route>
       </Routes>
     </div>
   );

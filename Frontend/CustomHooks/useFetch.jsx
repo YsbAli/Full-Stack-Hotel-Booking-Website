@@ -11,7 +11,6 @@ const useFetch = (apiUrl) => {
   useEffect(() => {
     const FetchData = async () => {
       setLoading(true);
-
       try {
         const result = await axios.get(apiUrl);
         setData(result.data);
@@ -26,7 +25,6 @@ const useFetch = (apiUrl) => {
   //for refatching the data, if needed to refetch data then we will use this function
   const ReFetchData = async () => {
     setLoading(true);
-
     try {
       const result = await axios.get(apiUrl);
       setData(result.data);
