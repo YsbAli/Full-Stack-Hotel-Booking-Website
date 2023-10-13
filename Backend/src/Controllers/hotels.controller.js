@@ -273,4 +273,47 @@ const getAllHotels = async (req, resp, next) => {
 }
 
 
-export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels }
+
+//Count Cities hotels  ,,,,Count how many hotels is a perticular city
+
+const CityHotels = async (req, resp, next) => {
+
+    //http://localhost:8080/api/hotels/CityHotels?cities=Cob, Kol, Bangaluru
+    const cities = req.query.cities.split(",")          // cities will be in array  and split with (,) like ---> [Cob, Kol, Bangaluru]
+
+
+    try {
+        const AllHotels = await Promise.all((cities.map(city => {                     // trying to find multiple items like multiple cities ,,, that's why ----> Promise.all
+            return Hotel.countDocuments({ city: city })                  // it will find all the documentw with that city
+        })))
+
+        return resp.status(500).send(AllHotels)
+
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+//Count Type Hotels or count by type..... count how many hotel in that perticuler type
+
+const TypeHotels = async (req, resp, next) => {
+    try {
+        const AllHotels = await Hotel.find().lean().exec()
+        if (AllHotels === 0) return resp.status(404).send({ Message: "No Hotel Found!" })
+        return resp.status(200).send(AllHotels)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+
+
+
+export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels }

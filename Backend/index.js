@@ -215,5 +215,5 @@ app.use((err, req, resp, next) => {
 
 app.listen(PORT, () => {
     ConnectDB()
-    console.log(`Connected to Port ${PORT}`)
+    console.log(`Connected to Server & running on Port ${PORT}`)
 })
