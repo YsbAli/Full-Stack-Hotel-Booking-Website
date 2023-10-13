@@ -35,5 +35,9 @@
 .img-titles {
   position: absolute;
   bottom: 20px;
-  left: 20px;
+  right: 20px;
+}
+
+.img-titles > h2 {
+  margin-bottom: 50px;
 }
