@@ -11,6 +11,7 @@ import {
 import FooterMail from "../../Components/FooterMailCom/FooterMail";
 import Footer from "../../Components/Footer/Footer";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function HotelDetails() {
   const [slideIndex, setSlideIndex] = useState(0);
