@@ -289,7 +289,7 @@ const CityHotels = async (req, resp, next) => {
             return Hotel.countDocuments({ city: city })                  // it will find all the documentw with that city
         })))
 
-        return resp.status(500).send(sortedData)
+        return resp.status(200).send(sortedData)
 
     }
     catch (err) {
@@ -302,18 +302,19 @@ const CityHotels = async (req, resp, next) => {
 */
 
 
-
-
-
 const CityHotels = async (req, resp, next) => {
 
     const cities = req.query.cities.split(",")                               // http://localhost:8080/api/hotels/CityHotels?cities=Cob, Kol, Bangaluru 
+    console.log(cities)
     try {
-        const sortedData = await Promise.all((cities.map(city => {
+        const resultData = await Promise.all((cities.map(city => {
+            // return Hotel.find({ city: city }).length
             return Hotel.countDocuments({ city: city })
+
         })))
 
-        return resp.status(500).send(sortedData)
+        // console.log(sortedData)
+        return resp.status(200).send(resultData)
 
     }
     catch (err) {
@@ -321,8 +322,6 @@ const CityHotels = async (req, resp, next) => {
     }
 
 }
-
-
 
 
 //Count Type Hotels or count by type..... count how many hotel in that perticuler type
@@ -338,9 +337,6 @@ const TypeHotels = async (req, resp, next) => {
     }
 
 }
-
-
-
 
 
 

@@ -1,29 +1,11 @@
-// import "./Featured.css";
 import useFetch from "../../../CustomHooks/useFetch";
-// import { useEffect, useState } from "react";
 import Image from "./Image";
-// import axios from "axios";
 
 function Featured() {
   const { data, loading, error } = useFetch(
     "/hotels/ByCity?cities=Kolkata,INDIA"
   );
   console.log("Data...", data);
-
-  // const [data, setData] = useState([]);
-  // const [loading, setLoading] = useState(false);
-  // const [error, setError] = useState(false);
-
-  // useEffect(() => {
-  //   const FetchData = async () => {
-  //     setLoading(true);
-  //     const Data = await axios.get("http://localhost:8080/api/hotels");
-  //     console.log(Data.data)
-  //     setData(Data);
-  //     setLoading(false);
-  //   };
-  //   FetchData();
-  // }, []);
 
   return (
     <>
