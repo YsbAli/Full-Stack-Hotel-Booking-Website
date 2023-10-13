@@ -1,6 +1,7 @@
 // This is our custom hook for calling the api
 
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 const useFetch = (apiUrl) => {
   const [data, setData] = useState([]);
