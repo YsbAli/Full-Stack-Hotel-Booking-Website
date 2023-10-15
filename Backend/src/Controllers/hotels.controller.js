@@ -334,14 +334,21 @@ const CountByType = async (req, resp, next) => {
         const CountVilla = await Hotel.countDocuments({ type: "Villa" })
         const CountGH = await Hotel.countDocuments({ type: "GuestHouse" })
 
-        const CountAll = [
+        // const CountAll = [
+        //     { type: "Hotel", count: CountHotel },
+        //     { type: "Apartment", count: CountApertment },
+        //     { type: "Resorts", count: CountResorts },
+        //     { type: "Villa", count: CountVilla },
+        //     { type: "GuestHouse", count: CountGH },
+        // ]
+
+        return resp.status(200).send("Result Data", [
             { type: "Hotel", count: CountHotel },
             { type: "Apartment", count: CountApertment },
             { type: "Resorts", count: CountResorts },
             { type: "Villa", count: CountVilla },
             { type: "GuestHouse", count: CountGH },
-        ]
-        return resp.status(200).send(CountAll)
+        ])
     }
     catch (err) {
         next(err)

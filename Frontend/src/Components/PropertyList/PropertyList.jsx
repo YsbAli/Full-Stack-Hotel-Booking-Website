@@ -90,6 +90,7 @@ function PropertyList() {
         <>
           {data &&
             Images.map((img, i) => (
+              // <PropertyItems key={i} url={img} name={data[i].type} number={data[i].count} />
               <PropertyItems key={i} url={img} name={i.type} number={i.count} />
             ))}
         </>
