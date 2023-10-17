@@ -1,6 +1,6 @@
 // // import Image from "../featured/Image";
 // import PropertyItems from "./PropertyItems";
-import "./PropertyList.css";
+// import "./PropertyList.css";
 // import useFetch from "../../../CustomHooks/useFetch";
 
 // function PropertyList() {
@@ -67,32 +67,76 @@ import "./PropertyList.css";
 import PropertyItems from "./PropertyItems";
 import "./PropertyList.css";
 import useFetch from "../../../CustomHooks/useFetch";
+import Loading from "../Loading/Loading";
 
 function PropertyList() {
   const { data, loading, error } = useFetch(
     "http://localhost:8080/api/hotels/ByType"
   );
-  console.log(data);
+
+  // console.log("Data", data);
+
+  // const Data = [
+  //   {
+  //     type: "Hotel",
+  //     count: 2,
+  //   },
+  //   {
+  //     type: "Apartment",
+  //     count: 8,
+  //   },
+  //   {
+  //     type: "Resorts",
+  //     count: 8,
+  //   },
+  //   {
+  //     type: "Villa",
+  //     count: 7,
+  //   },
+  //   {
+  //     type: "GuestHouse",
+  //     count: 6,
+  //   },
+  // ];
 
   const Images = [
-    "https://q-xx.bstatic.com/xdata/images/xphoto/263x210/57584488.jpeg?k=d8d4706fc72ee789d870eb6b05c0e546fd4ad85d72a3af3e30fb80ca72f0ba57&o=",
     "https://images.pexels.com/photos/2440471/pexels-photo-2440471.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
     "https://q-xx.bstatic.com/xdata/images/xphoto/263x210/57584488.jpeg?k=d8d4706fc72ee789d870eb6b05c0e546fd4ad85d72a3af3e30fb80ca72f0ba57&o=",
     "https://images.pexels.com/photos/2440471/pexels-photo-2440471.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+    "https://q-xx.bstatic.com/xdata/images/xphoto/263x210/57584488.jpeg?k=d8d4706fc72ee789d870eb6b05c0e546fd4ad85d72a3af3e30fb80ca72f0ba57&o=",
     "https://images.pexels.com/photos/2440471/pexels-photo-2440471.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
   ];
 
   return (
     <div className="propertyList">
       {loading ? (
-        "Loading......................."
+        <Loading />
       ) : (
         <>
-          {data &&
+          {/* This is not working */}
+
+          {/* {data &&
             Images.map((img, i) => (
-              // <PropertyItems key={i} url={img} name={data[i].type} number={data[i].count} />
-              <PropertyItems key={i} url={img} name={i.type} number={i.count} />
-            ))}
+              <PropertyItems
+                key={i}
+                url={img}
+                // type={data[i].type}
+                // number={data[i].count}
+              />
+            ))} */}
+
+          {data.map((img, i) => (
+            <PropertyItems
+              key={i}
+              url={Images[i]}
+              type={data[i].type}
+              number={
+                <>
+                  {data[i].count} {data[i].type}
+                </>
+              }
+            />
+          ))}
         </>
       )}
     </div>
