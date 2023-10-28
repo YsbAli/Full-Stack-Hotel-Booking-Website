@@ -7,7 +7,7 @@ function Image({ url, title, number }) {
         <img className="hotel-images" src={url} alt="hotel-img" />
         <div className="img-titles">
           <h1>{title}</h1>
-          <h2>{number}</h2>
+          <h2>{number} Properties</h2>
         </div>
       </div>
     </div>

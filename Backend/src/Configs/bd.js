@@ -17,7 +17,7 @@ const ConnectDB = async () => {
         return connect
     }
     catch (err) {
-        console.log("Errori in DB Connection", { Message: err.Message })
+        console.log("Error in DB Connection", { Message: err.Message })
     }
 }
 

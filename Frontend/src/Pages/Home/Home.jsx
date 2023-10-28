@@ -17,9 +17,8 @@ const Home = () => {
         <Featured />
         <h1 className="home-title">Browse by property type</h1>
         <PropertyList />
-        <h1 className="home-title">Homes guest Love</h1>
+        <h1 className="home-title">Guest Love</h1>
         <GuestHouse />
-
         <h1 className="home-title">Browse by property type</h1>
         <PropertyList />
 

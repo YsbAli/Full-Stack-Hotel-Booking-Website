@@ -10,7 +10,7 @@ const GHAll = ({ url, name, city, price, rating, fdback }) => {
           <img src={url} alt="" className="imgDiv" />
           <span className="itemName">{name}</span>
           <span className="itemCity"> <i>{city}</i></span>
-          <span className="itemPrice">{price}</span>
+          <span className="itemPrice">Starting From {price}</span>
           <div className="ghRating">
             <button>{rating}</button>
             <span>{fdback}</span>
