@@ -8,6 +8,8 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { DateRange } from "react-date-range";
 import SearchItem from "./SearchItem";
+import useFetch from "../../../CustomHooks/useFetch";
+import Loading from "../../Components/Loading/Loading";
 
 function HotelsList() {
   const location = useLocation();
@@ -20,11 +22,15 @@ function HotelsList() {
   );
   const [openDate, setOpenDate] = useState(false);
 
+  //calling api
+  const { data, loading, error, ReFetch } = useFetch(
+    `http://localhost:8080/api/hotels?city=${place}`
+  );
+
   return (
     <div>
       <Navbar />
       <Header type="showlist" />
-
       <div className="ListContainer">
         <div className="ListWrapper">
           <div className="listSearch">
@@ -98,14 +104,15 @@ function HotelsList() {
             <button className="Search-btn">Search</button>
           </div>
           <div className="listSearchItems">
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
-            <SearchItem />
+            {loading ? (
+              <Loading />
+            ) : (
+              <>
+                {data.map((item) => (
+                  <SearchItem item={item} key={item._id} />
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>

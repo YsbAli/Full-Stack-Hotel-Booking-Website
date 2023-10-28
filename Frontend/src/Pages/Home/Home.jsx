@@ -7,6 +7,7 @@ import FooterMail from "../../Components/FooterMailCom/FooterMail";
 import Footer from "../../Components/Footer/footer";
 
 import "./Home.css";
+import HotelDetails from "../HotelDetails/HotelDetails";
 
 const Home = () => {
   return (
@@ -21,7 +22,6 @@ const Home = () => {
         <GuestHouse />
         <h1 className="home-title">Browse by property type</h1>
         <PropertyList />
-
         <FooterMail />
         <Footer />
       </div>
