@@ -22,10 +22,19 @@ function HotelsList() {
   );
   const [openDate, setOpenDate] = useState(false);
 
+  const [min, setMin] = useState(undefined);
+  const [max, setMax] = useState(undefined);
+
   //calling api
   const { data, loading, error, ReFetch } = useFetch(
-    `http://localhost:8080/api/hotels?city=${place}`
+    `http://localhost:8080/api/hotels?city=${place}&min=${min || 0}&max=${
+      max || 10000000
+    }`
   );
+
+  const HandleSearch = () => {
+    ReFetch();
+  };
 
   return (
     <div>
@@ -61,14 +70,22 @@ function HotelsList() {
                 <span className="searchText">
                   Min price <small>per night</small>
                 </span>
-                <input type="number" className="searchIteminput" />
+                <input
+                  type="number"
+                  onChange={(e) => setMin(e.target.value)}
+                  className="searchIteminput"
+                />
               </div>
 
               <div className="SearchListItem">
                 <span className="searchText">
                   Max price <small>per night</small>
                 </span>
-                <input type="number" className="searchIteminput" />
+                <input
+                  type="number"
+                  onChange={(e) => setMax(e.target.value)}
+                  className="searchIteminput"
+                />
               </div>
 
               <div className="SearchListItem">
@@ -101,7 +118,9 @@ function HotelsList() {
                 />
               </div>
             </div>
-            <button className="Search-btn">Search</button>
+            <button className="Search-btn" onClick={HandleSearch}>
+              Search
+            </button>
           </div>
           <div className="listSearchItems">
             {loading ? (
