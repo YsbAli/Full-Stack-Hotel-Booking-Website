@@ -10,12 +10,13 @@ import {
 
 import FooterMail from "../../Components/FooterMailCom/FooterMail";
 import Footer from "../../Components/Footer/Footer";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import useFetch from "../../../CustomHooks/useFetch";
 import { useLocation } from "react-router-dom";
 
 import Loading from "../../Components/Loading/Loading";
+import { SearchContext } from "../../context/SearchContext";
 
 function HotelDetails() {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -28,7 +29,11 @@ function HotelDetails() {
   const { data, error, ReFetch, loading } = useFetch(
     `http://localhost:8080/api/hotels/find/${id}`
   );
-  console.log(data);
+  // console.log(data);
+
+  const { date } = useContext(SearchContext);
+
+  console.log("Date",date);
 
   // const Hotelimages = [
   //   {
@@ -174,7 +179,7 @@ function HotelDetails() {
                   <p>{data.desc}</p>
                 </div>
                 <div className="rightSideDetails">
-                  <h1>Perfect for 10 Night Stay</h1>
+                  <h1>Perfect for 1 Night Stay</h1>
                   <span>
                     Location is best for staying in the best city the best
                     vertion of the hotel

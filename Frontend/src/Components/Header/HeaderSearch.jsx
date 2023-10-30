@@ -10,8 +10,9 @@ import "react-date-range/dist/theme/default.css"; // theme css file
 import { format } from "date-fns";
 
 import { DateRange } from "react-date-range";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { SearchContext } from "../../context/SearchContext";
 
 function HeaderSearch() {
   const [place, setPlace] = useState();
@@ -47,8 +48,12 @@ function HeaderSearch() {
     });
   };
 
+  const { dispatch } = useContext(SearchContext);
+
   //this data will go when the search button clicked with given place, date, details
   const HandleSearch = () => {
+    dispatch({ type: "NEW_SEARCH", payload: { place, date, bookingDetails } });
+
     navigate("/hotels", {
       state: { place, date, bookingDetails },
     });
