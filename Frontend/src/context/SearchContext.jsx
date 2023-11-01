@@ -3,7 +3,7 @@ import { createContext, useReducer } from "react";
 const INITIAL_STATE = {
   city: undefined,
   date: [],
-  options: {
+  bookingDetails: {
     adult: undefined,
     children: undefined,
     room: undefined,
@@ -31,7 +31,7 @@ export const SearchContextProvider = ({ children }) => {
       value={{
         city: state.city,
         date: state.date,
-        options: state.options,
+        bookingDetails: state.bookingDetails,
         dispatch,
       }}
     >

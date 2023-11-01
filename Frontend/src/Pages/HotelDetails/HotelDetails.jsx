@@ -31,9 +31,23 @@ function HotelDetails() {
   );
   // console.log(data);
 
-  const { date } = useContext(SearchContext);
+  const { date, bookingDetails } = useContext(SearchContext);
 
-  console.log("Date",date);
+  // console.log("Date", date);
+  console.log("Options", bookingDetails);
+
+  // we will find here the difference between those two days which will be booking
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+  const DayDifference = (date1, date2) => {
+    const TimeDiff = Math.abs(date2.getTime() - date1.getTime());
+    const DiffDays = Math.ceil(TimeDiff / MS_PER_DAY);
+    return DiffDays;
+  };
+
+  // console.log(DayDifference(date[0].endDate, date[0].startDate));
+
+  const Days = DayDifference(date[0].endDate, date[0].startDate);
 
   // const Hotelimages = [
   //   {
@@ -179,15 +193,22 @@ function HotelDetails() {
                   <p>{data.desc}</p>
                 </div>
                 <div className="rightSideDetails">
-                  <h1>Perfect for 1 Night Stay</h1>
+                  <h1>Perfect for {Days} Night Stay</h1>
                   <span>
                     Location is best for staying in the best city the best
                     vertion of the hotel
                   </span>
                   <h2>
-                    <b>Rs 2000 </b>(One Night)
+                    <b>Rs {Days * data.cheapestPrice * bookingDetails.room} </b>
+                    ({Days} Night)
                   </h2>
-                  <button>Reserve or Book Now!</button>
+                  <button
+                    onClick={() =>
+                      alert("Please Pay 20% for Confirm your booking ...")
+                    }
+                  >
+                    Reserve or Book Now!
+                  </button>
                 </div>
               </div>
             </div>
