@@ -2,7 +2,7 @@ import { createContext, useEffect, useReducer } from "react";
 
 const INITIAL_STATE = {
   //   user: null,
-  user: JSON.perse(localStorage.getItem("userDetails")) || null,
+  user: JSON.parse(localStorage.getItem("userDetails")) || null,
   loading: false,
   error: null,
 };
