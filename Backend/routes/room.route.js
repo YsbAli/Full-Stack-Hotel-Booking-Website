@@ -10,7 +10,6 @@ router.post("/:hotelid", VerifyAdmin, createRoom)
 
 router.patch("/:id", VerifyAdmin, updateRoom)
 
-
 //for deleting the room, we need room id and the hotel is also
 router.delete("/:id/:hotelid", VerifyAdmin, deleteRoom)
 

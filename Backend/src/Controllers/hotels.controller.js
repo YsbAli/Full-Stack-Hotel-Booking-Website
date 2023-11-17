@@ -206,6 +206,7 @@ router.get("/", async (req, resp, next) => {
 
 
 import Hotel from '../models/hotel.model.js'
+import Room from '../models/room.model.js'
 
 
 //create or Post
@@ -260,10 +261,10 @@ const getHotels = async (req, resp, next) => {
 
 
 const getAllHotels = async (req, resp, next) => {
-   const {min, max, ...others} = req.query;
+    const { min, max, ...others } = req.query;
 
     try {
-        const AllHotels = await Hotel.find({...others, cheapestPrice: {$gt: min || 1,  $lt: max || 1000000}}).limit().lean().exec()
+        const AllHotels = await Hotel.find({ ...others, cheapestPrice: { $gt: min || 1, $lt: max || 1000000 } }).limit().lean().exec()
         // console.log(AllHotels)
         if (AllHotels === 0) return resp.status(404).send({ Message: "No Hotel Found!" })
         return resp.status(200).send(AllHotels)
@@ -360,4 +361,21 @@ const CountByType = async (req, resp, next) => {
 
 
 
-export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels, CountByType }
+const GetHotelRooms = async (req, resp, next) => {
+    try {
+        const hotel = await Hotel.findById(req.params.id)
+        const roomList = await Promise.all(hotel.rooms.map((room) => {
+            return Room.findById(room)
+        })
+        )
+        resp.status(200).send(roomList)
+    }
+    catch (err) {
+        next(err)
+    }
+
+}
+
+
+
+export { createHotels, updateHotels, deleteHotels, getHotels, getAllHotels, CityHotels, CountByType, GetHotelRooms }

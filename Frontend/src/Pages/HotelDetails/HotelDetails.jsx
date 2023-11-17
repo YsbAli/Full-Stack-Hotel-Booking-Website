@@ -145,7 +145,9 @@ function HotelDetails() {
 
             {/* Imaegs Wrapper*/}
             <div className="hotelWrapper">
-              <button className="bookNow">Reserve or Book Now!</button>
+              <button onClick={HandleReserved} className="bookNow">
+                Reserve or Book Now!
+              </button>
               <h1 className="hotelTitle">{data.name} </h1>
               <div className="hotelAddress">
                 <FaLocationDot />
