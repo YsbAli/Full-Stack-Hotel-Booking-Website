@@ -13,14 +13,18 @@ import Footer from "../../Components/Footer/Footer";
 import { useContext, useState } from "react";
 
 import useFetch from "../../../CustomHooks/useFetch";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import Loading from "../../Components/Loading/Loading";
 import { SearchContext } from "../../context/SearchContext";
+import { AuthContext } from "../../context/AuthContext";
+import Reserve from "../Reserve/reserve";
 
 function HotelDetails() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [openSlider, setOpenSlider] = useState(false);
+
+  const [openModel, setOpenModel] = useState();
 
   const location = useLocation();
   // console.log(location);
@@ -89,6 +93,17 @@ function HotelDetails() {
     }
     newSlideIndex = slideIndex === 5 ? 0 : slideIndex + 1;
     setSlideIndex(newSlideIndex);
+  };
+
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const HandleReserved = () => {
+    if (user) {
+      setOpenModel(true);
+    } else {
+      navigate("/login");
+    }
   };
 
   return (
@@ -202,13 +217,7 @@ function HotelDetails() {
                     <b>Rs {Days * data.cheapestPrice * bookingDetails.room} </b>
                     ({Days} Night)
                   </h2>
-                  <button
-                    onClick={() =>
-                      alert("Please Pay 20% for Confirm your booking ...")
-                    }
-                  >
-                    Reserve or Book Now!
-                  </button>
+                  <button onClick={HandleReserved}>Reserve or Book Now!</button>
                 </div>
               </div>
             </div>
@@ -216,6 +225,7 @@ function HotelDetails() {
             <Footer />
           </div>
         )}
+        {openModel && <Reserve setOpen={setOpenModel} hotelId={id} />}
       </div>
     </>
   );
