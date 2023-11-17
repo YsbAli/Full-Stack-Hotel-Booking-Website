@@ -34,7 +34,7 @@ function HotelDetails() {
   const { date, bookingDetails } = useContext(SearchContext);
 
   // console.log("Date", date);
-  console.log("Options", bookingDetails);
+  // console.log("Options", bookingDetails);
 
   // we will find here the difference between those two days which will be booking
   const MS_PER_DAY = 1000 * 60 * 60 * 24;

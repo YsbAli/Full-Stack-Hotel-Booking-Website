@@ -4,8 +4,20 @@ import { BsFillAirplaneFill } from "react-icons/bs";
 import { AiFillCar } from "react-icons/ai";
 import { BiSolidTaxi } from "react-icons/bi";
 import HeaderSearch from "./HeaderSearch";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
 
 function Header({ type }) {
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate()
+
+  const HandleLogin = ()=>{
+    navigate("/signup")
+  
+  }
+
   return (
     <div className="header">
       <div
@@ -47,7 +59,7 @@ function Header({ type }) {
               Get Rewared For Your Travel - Unlock instant saving of 10%
               discounts with a Free GreateHotel Accound!
             </p>
-            <button className="header-btn">Sign in/Register</button>
+            {!user && <button onClick={HandleLogin} className="header-btn">Sign in/Register</button>}
             <HeaderSearch />
 
             {/* <div className="checkbox">

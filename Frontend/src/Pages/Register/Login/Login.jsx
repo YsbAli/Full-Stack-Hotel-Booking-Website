@@ -4,13 +4,15 @@ import { AuthContext } from "../../../context/AuthContext";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+import { Link } from "react-router-dom";
+
 function Login() {
   const [userCredentials, setUserCredentials] = useState({
     email: undefined,
     password: undefined,
   });
 
-  const { user, loading, error, dispatch } = useContext(AuthContext);
+  const { loading, error, dispatch } = useContext(AuthContext);
 
   const navigate = useNavigate();
 
@@ -59,6 +61,8 @@ function Login() {
       alert(
         `Hello ${result.data.username}, You are ${result.data.Message}! redirected to home page`
       );
+
+      // console.log(result.data);
     } catch (err) {
       dispatch({ type: "LOGIN_FAILURE", payload: err.response.data });
       //   alert(err.response.data.message);
@@ -68,7 +72,15 @@ function Login() {
   return (
     <div className="login">
       <div className="loginContainer">
-        <h2>Login Page</h2>
+      <h2>Register Page</h2>
+        <div className="reg">
+          <h2>
+            <Link  className="link" to="/signup">Sign Up</Link>
+          </h2>
+          <h2>
+            <Link className="link"  to="/login">Log In</Link>
+          </h2>
+        </div>
         <input
           type="text"
           placeholder="email"

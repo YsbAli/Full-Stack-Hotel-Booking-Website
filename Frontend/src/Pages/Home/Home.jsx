@@ -7,7 +7,7 @@ import FooterMail from "../../Components/FooterMailCom/FooterMail";
 import Footer from "../../Components/Footer/footer";
 
 import "./Home.css";
-import HotelDetails from "../HotelDetails/HotelDetails";
+// import HotelDetails from "../HotelDetails/HotelDetails";
 
 const Home = () => {
   return (
