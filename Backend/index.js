@@ -19,7 +19,13 @@ import RoomRouter from './routes/room.route.js'
 const app = express()
 const PORT = process.env.PORT || 4000
 
-app.use(cors())
+// app.use(cors())
+app.use(cors({
+    origin: [""],
+    methods: ["POST", "GET"],
+    credentials: true
+}))
+
 app.use(express.json())
 
 
