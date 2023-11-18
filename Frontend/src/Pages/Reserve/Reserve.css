@@ -52,6 +52,18 @@
   font-weight: 500;
 }
 
+.SelectRooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 10px;
+  color: grey;
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+}
 .roomButton {
   border: none;
   padding: 10px 20px;

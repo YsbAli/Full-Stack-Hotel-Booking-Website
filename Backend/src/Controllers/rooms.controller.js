@@ -48,7 +48,7 @@ const updateRoom = async (req, resp, next) => {
 // Update available room
 const UpdateRoomAvailability = async (req, resp, next) => {
     try {
-        await Room.updateOne({ "roomNumbers._id": req.params.id }, { $push: { "roomNumbers.$unavailableDates": req.body.dates } })
+        await Room.updateOne({ "roomNumbers._id": req.params.id }, { $push: { "roomNumbers.$.unavailableDates": req.body.dates } }, { new: true })
         return resp.status(200).send({ Message: "Room Status has been Updated" })
     }
     catch (err) {
@@ -56,11 +56,6 @@ const UpdateRoomAvailability = async (req, resp, next) => {
     }
 
 }
-
-
-
-
-
 
 //delete room  ---> for deleting room we have to pass the pass the hotelid also,,,,so we need to pass the room id and the hotel id also to delete the room
 

@@ -63,8 +63,8 @@ const Reserve = ({ setOpen, hotelId }) => {
     try {
       await Promise.all(
         selectedRooms.map((roomId) => {
-          const res = axios.put(
-            `http://localhost:8080/api/rooms//availability/${roomId}`,
+          const res = axios.patch(
+            `http://localhost:8080/api/rooms/availability/${roomId}`,
             { dates: allDates }
           );
 
@@ -97,17 +97,19 @@ const Reserve = ({ setOpen, hotelId }) => {
               </div>
               <div className="roomPrice">{item.price}</div>
             </div>
-            {item.roomNumbers.map((roomNum, i) => (
-              <div className="room" key={i}>
-                <label htmlFor="">{roomNum.number}</label>
-                <input
-                  type="checkbox"
-                  value={roomNum._id}
-                  onChange={HandleSelectRoom}
-                  disabled={!IsAvailableDates(roomNum)}
-                />
-              </div>
-            ))}
+            <div className="SelectRooms">
+              {item.roomNumbers.map((roomNum, i) => (
+                <div className="room" key={i}>
+                  <label htmlFor="">{roomNum.number}</label>
+                  <input
+                    type="checkbox"
+                    value={roomNum._id}
+                    onChange={HandleSelectRoom}
+                    disabled={!IsAvailableDates(roomNum)}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         ))}
 
