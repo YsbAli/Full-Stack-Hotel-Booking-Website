@@ -56,7 +56,7 @@ function Login() {
         "http://localhost:8080/api/auth/login",
         userCredentials
       );
-      dispatch({ type: "LOGIN_SUCCESS", payload: result.data });
+      dispatch({ type: "LOGIN_SUCCESS", payload: result.data.details });
       navigate("/");
       alert(
         `Hello ${result.data.username}, You are ${result.data.Message}! redirected to home page`
@@ -72,13 +72,17 @@ function Login() {
   return (
     <div className="login">
       <div className="loginContainer">
-      <h2>Register Page</h2>
+        <h2>Register Page</h2>
         <div className="reg">
           <h2>
-            <Link  className="link" to="/signup">Sign Up</Link>
+            <Link className="link" to="/signup">
+              Sign Up
+            </Link>
           </h2>
           <h2>
-            <Link className="link"  to="/login">Log In</Link>
+            <Link className="link" to="/login">
+              Log In
+            </Link>
           </h2>
         </div>
         <input

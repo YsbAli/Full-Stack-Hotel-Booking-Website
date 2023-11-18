@@ -118,6 +118,7 @@ const Register = async (req, resp, next) => {
         const newUser = await User.create({
             username: req.body.username,
             email: req.body.email,
+            // password: req.body.password
             password: hash
         })
 
@@ -139,10 +140,10 @@ const Login = async (req, resp, next) => {
 
         const token = JWT.sign({ id: user._id, isAdmin: user.isAdmin }, JWT_KEY)
 
-        const { password, isAdmin, ...otherDetails } = user._doc           //   userDetails present inside _doc
+        const { password, isAdmin, role, ...otherDetails } = user._doc           //   userDetails present inside _doc
 
         //passing cookie with token.....access_token is the key name we can write any name here
-        return resp.cookie("access_token", token, { httpOnly: true }).status(200).send({ Message: "Successfully Logged in", ...otherDetails })
+        return resp.cookie("access_token", token, { httpOnly: true }).status(200).send({ Message: "Successfully Logged in", details: { ...otherDetails }, isAdmin, role })
 
     }
     catch (err) {
