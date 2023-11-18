@@ -5,7 +5,7 @@ import { AuthContext } from "../../context/AuthContext";
 
 function Navbar() {
   const { user } = useContext(AuthContext);
-  console.log(user);
+  // console.log(user);
 
   return (
     <div className="navbar">

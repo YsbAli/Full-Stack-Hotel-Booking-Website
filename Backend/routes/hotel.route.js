@@ -32,7 +32,7 @@ router.get("/", getAllHotels)
 
 router.get("/ByCity", CityHotels)
 router.get("/ByType", CountByType)
-router.get("/room/:id", GetHotelRooms)
+router.get("/rooms/:id", GetHotelRooms)
 
 
 

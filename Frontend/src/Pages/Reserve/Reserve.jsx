@@ -1,19 +1,21 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import useFetch from "../../../CustomHooks/useFetch";
 import "./Reserve.css";
 
-import {
-  AiOutlineArrowLeft,
-  AiOutlineArrowRight,
-  AiOutlineFullscreenExit,
-} from "react-icons/ai";
+import { SearchContext } from "../../context/SearchContext";
+
+import { AiOutlineFullscreenExit } from "react-icons/ai";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Reserve = ({ setOpen, hotelId }) => {
-  const { data, loading, error } = useFetch(
-    `http://localhost:8080/api/hotels/room/${hotelId}`
+  const { data } = useFetch(
+    `http://localhost:8080/api/hotels/rooms/${hotelId}`
   );
 
   const [selectedRooms, setSelectedRooms] = useState([]);
+
+  const navigate = useNavigate();
 
   const HandleSelectRoom = (e) => {
     const checkedRooms = e.target.checked;
@@ -25,7 +27,57 @@ const Reserve = ({ setOpen, hotelId }) => {
     );
   };
 
-  console.log(selectedRooms);
+  // console.log(selectedRooms);
+
+  const { date } = useContext(SearchContext);
+
+  const GetDatesInRange = (startData, endData) => {
+    const start = new Date(startData);
+    const end = new Date(endData);
+
+    const date = new Date(start.getTime());
+
+    const dates = [];
+
+    while (date <= end) {
+      dates.push(new Date(date).getTime());
+      date.setDate(date.getDate() + 1);
+    }
+
+    return dates;
+  };
+
+  const allDates = GetDatesInRange(date[0].startDate, date[0].endData);
+
+  // console.log(allDates);
+
+  const IsAvailableDates = (roomNumber) => {
+    const isFound = roomNumber.unavailableDates.some((date) =>
+      allDates.includes(new Date(date).getTime())
+    );
+
+    return !isFound; // if the date is includes then isFound is true then the date is not available
+  };
+
+  const HandleBookRoom = async () => {
+    try {
+      await Promise.all(
+        selectedRooms.map((roomId) => {
+          const res = axios.put(
+            `http://localhost:8080/api/rooms//availability/${roomId}`,
+            { dates: allDates }
+          );
+
+          return res.data;
+        })
+      );
+      alert("Room is Booked!");
+      setOpen(false);
+      navigate("/");
+    } catch (err) {
+      return err;
+    }
+  };
 
   return (
     <div className="reserve">
@@ -52,11 +104,16 @@ const Reserve = ({ setOpen, hotelId }) => {
                   type="checkbox"
                   value={roomNum._id}
                   onChange={HandleSelectRoom}
+                  disabled={!IsAvailableDates(roomNum)}
                 />
               </div>
             ))}
           </div>
         ))}
+
+        <button className="roomButton" onClick={HandleBookRoom}>
+          Reserve Now!
+        </button>
       </div>
     </div>
   );
